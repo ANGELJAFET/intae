@@ -532,30 +532,53 @@ body.modal-on{overflow:hidden}
 </head>
 <body class="cargando">
 
-<!-- MASCOTA: dinosaurio verde de INTAE-SUR (ilustración original; se puede reemplazar por el dibujo oficial) -->
+<!-- MASCOTA: T-rex verde de INTAE-SUR, rugiendo (ilustración original; se puede reemplazar por el dibujo oficial) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="dino" viewBox="0 0 220 230">
-    <path d="M62 160 Q18 172 6 122 Q34 150 70 140 Z" fill="#23804f"/>
-    <g fill="#f2b705"><polygon points="94,70 64,48 84,92"/><polygon points="90,100 58,94 86,122"/><polygon points="72,130 40,126 66,154"/><polygon points="58,160 26,164 58,182"/><polygon points="34,140 10,128 28,152"/></g>
-    <rect x="66" y="182" width="26" height="40" rx="12" fill="#23804f"/>
-    <rect x="96" y="92" width="44" height="56" rx="18" fill="#34a86a"/>
-    <ellipse cx="98" cy="156" rx="52" ry="50" fill="#34a86a"/>
-    <ellipse cx="110" cy="164" rx="30" ry="36" fill="#d4f3dc"/>
-    <path d="M94 176h32M92 161h36M96 146h28" stroke="#a9e2bb" stroke-width="3" stroke-linecap="round"/>
-    <rect x="106" y="186" width="28" height="40" rx="12" fill="#34a86a"/>
-    <ellipse cx="120" cy="224" rx="18" ry="6" fill="#23804f"/>
-    <ellipse cx="128" cy="84" rx="56" ry="42" fill="#34a86a"/>
-    <path d="M84 74 Q100 54 128 50" stroke="#5fc98a" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7"/>
-    <circle cx="146" cy="80" r="12" fill="#fff"/><circle cx="149" cy="81" r="6.5" fill="#1f3a2a"/><circle cx="151.5" cy="78.5" r="2.2" fill="#fff"/>
-    <circle cx="170" cy="96" r="6" fill="#ff9d8a" opacity=".85"/>
-    <path d="M134 106 Q158 120 178 102" stroke="#1f3a2a" stroke-width="4" fill="none" stroke-linecap="round"/>
-    <circle cx="176" cy="78" r="2.4" fill="#1f3a2a"/>
-    <path d="M118 136 Q132 146 126 158" stroke="#23804f" stroke-width="10" fill="none" stroke-linecap="round"/>
-    <g class="brazo"><path d="M146 140 Q182 138 194 106" stroke="#34a86a" stroke-width="13" fill="none" stroke-linecap="round"/><circle cx="195" cy="101" r="8" fill="#34a86a"/></g>
-    <polygon points="90,30 130,14 170,30 130,46" fill="#235c3a"/>
-    <path d="M108 36v12q22 10 44 0V36l-22 10z" fill="#2f7d4f"/>
-    <path d="M130 30l36 5v20" stroke="#f2b705" stroke-width="3" fill="none"/><circle cx="166" cy="57" r="5" fill="#f2b705"/>
-  </symbol>
+  <defs>
+    <linearGradient id="dPiel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a9e57"/><stop offset="1" stop-color="#1f6b38"/></linearGradient>
+    <linearGradient id="dOsc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#25723f"/><stop offset="1" stop-color="#143f24"/></linearGradient>
+  </defs>
+  <!-- púas -->
+  <g fill="#d9a400" stroke="#8a6a00" stroke-width="1.5" stroke-linejoin="round">
+    <polygon points="114,46 98,16 128,40"/><polygon points="102,66 68,44 106,54"/><polygon points="94,94 58,80 100,80"/>
+    <polygon points="84,124 46,114 88,106"/><polygon points="72,150 32,148 76,132"/><polygon points="54,172 16,180 60,160"/>
+  </g>
+  <!-- cola -->
+  <path d="M78 140 C50 146 26 168 2 204 C34 186 58 180 86 178 Z" fill="url(#dOsc)"/>
+  <!-- pierna trasera -->
+  <path d="M74 158 C60 176 64 198 78 208 L72 222 L100 222 L96 206 C104 192 100 170 92 160 Z" fill="url(#dOsc)"/>
+  <!-- cuerpo -->
+  <path d="M84 98 C118 92 146 118 146 156 C146 190 120 206 96 200 C70 194 62 168 66 142 C68 118 74 102 84 98 Z" fill="url(#dPiel)"/>
+  <!-- placas del vientre -->
+  <path d="M124 112 C142 130 144 172 126 196 C114 190 110 150 114 120 Z" fill="#b9dfc2"/>
+  <path d="M116 130h22M114 146h28M114 162h28M116 178h22" stroke="#86bf96" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- cuello -->
+  <path d="M80 100 C82 84 92 72 106 70 L134 88 C126 104 112 114 96 116 Z" fill="url(#dPiel)"/>
+  <!-- boca (interior) -->
+  <path d="M134 76 L200 66 L198 106 L126 102 Z" fill="#5b1416"/><path d="M150 92 C162 86 180 88 190 96" stroke="#9c2a2e" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <!-- dientes de arriba -->
+  <g fill="#fff8e6"><polygon points="150,74 154,84 158,74"/><polygon points="162,73 166,84 170,72"/><polygon points="174,72 178,82 182,71"/><polygon points="186,70 189,79 193,70"/></g>
+  <!-- mandíbula inferior -->
+  <path d="M106 100 C126 98 160 102 198 104 C203 110 197 121 184 123 L128 121 C112 119 104 111 106 100 Z" fill="url(#dOsc)"/>
+  <g fill="#fff8e6"><polygon points="148,102 152,92 156,102"/><polygon points="162,103 166,93 170,103"/><polygon points="176,103 180,93 184,104"/><polygon points="188,104 191,96 194,104"/></g>
+  <!-- cráneo -->
+  <path d="M90 88 C84 58 108 34 144 34 L192 42 C206 45 212 56 206 66 L198 72 L140 78 C120 80 104 86 92 94 Z" fill="url(#dPiel)"/>
+  <path d="M100 60 C110 44 128 38 150 38" stroke="#5cc27a" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/>
+  <!-- ceja y ojo -->
+  <ellipse cx="154" cy="58" rx="9" ry="6.5" fill="#ffd23f"/>
+  <ellipse cx="155" cy="58" rx="2" ry="5.5" fill="#111"/>
+  <path d="M134 46 L176 52 L172 59 L136 53 Z" fill="#143f24"/>
+  <!-- fosa nasal y cicatriz -->
+  <path d="M196 52 l6 -2" stroke="#143f24" stroke-width="3" stroke-linecap="round"/>
+  <path d="M120 58 l10 12 M126 56 l10 12" stroke="#143f24" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+  <!-- brazo con garras -->
+  <path d="M126 128 C140 128 148 136 152 146" stroke="url(#dOsc)" stroke-width="11" fill="none" stroke-linecap="round"/>
+  <g stroke="#fff8e6" stroke-width="3" stroke-linecap="round"><path d="M152 146 l6 4"/><path d="M151 148 l3 7"/></g>
+  <!-- pierna delantera -->
+  <path d="M98 166 C120 156 142 174 134 198 L130 210 L150 222 L106 222 L110 206 C96 196 90 178 98 166 Z" fill="url(#dPiel)"/>
+  <g fill="#fff8e6"><polygon points="148,218 158,222 148,224"/><polygon points="136,218 146,222 136,224"/></g>
+</symbol>
 </svg>
 
 <!-- =========================================================
