@@ -280,6 +280,7 @@ input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid #dfe6ef;bo
 input:focus,select:focus,textarea:focus{outline:0;border-color:var(--turquesa);box-shadow:0 0 0 4px rgba(63,181,160,.15)}
 textarea{min-height:120px;resize:vertical}
 .form-ok{display:none;background:#e7f7ef;color:#11663d;padding:12px 16px;border-radius:10px;font-size:.92rem}
+.form-error{display:none;background:#fdecec;color:#9b1c1c;padding:12px 16px;border-radius:10px;font-size:.92rem}
 
 /* =========================================================
    12. PIE DE PÁGINA
@@ -961,15 +962,17 @@ body.modal-on{overflow:hidden}
       </div>
       <form id="formContacto" class="revelar">
         <div class="fila">
-          <div><label for="nombre">Nombre completo</label><input id="nombre" required placeholder="Tu nombre"></div>
-          <div><label for="tel">Teléfono</label><input id="tel" type="tel" placeholder="0000-0000"></div>
+          <div><label for="nombre">Nombre completo</label><input id="nombre" name="Nombre" required placeholder="Tu nombre" autocomplete="name"></div>
+          <div><label for="tel">Teléfono</label><input id="tel" name="Teléfono" type="tel" placeholder="0000-0000" autocomplete="tel"></div>
         </div>
-        <div><label for="correo">Correo electrónico</label><input id="correo" type="email" required placeholder="correo@ejemplo.com"></div>
+        <div><label for="correo">Correo electrónico</label><input id="correo" name="email" type="email" required placeholder="correo@ejemplo.com" autocomplete="email"></div>
         <div><label for="interes">Me interesa</label>
-          <select id="interes"><option>Información de matrícula</option><option>Administración de Empresas</option><option>Informática</option><option>Contaduría y Finanzas</option><option>Otro</option></select></div>
-        <div><label for="mensaje">Mensaje</label><textarea id="mensaje" placeholder="Escribe tu consulta"></textarea></div>
-        <button class="btn btn-azul" type="submit">Enviar mensaje</button>
-        <div class="form-ok" id="formOk">¡Gracias! Recibimos tu mensaje y te contactaremos pronto.</div>
+          <select id="interes" name="Me interesa"><option>Información de matrícula</option><option>Administración de Empresas</option><option>Informática</option><option>Contaduría y Finanzas</option><option>Otro</option></select></div>
+        <div><label for="mensaje">Mensaje</label><textarea id="mensaje" name="Mensaje" required placeholder="Escribe tu consulta"></textarea></div>
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+        <button class="btn btn-azul" type="submit" id="btnEnviar">Enviar mensaje</button>
+        <div class="form-ok" id="formOk" role="status">¡Gracias! Recibimos tu mensaje y te contactaremos pronto.</div>
+        <div class="form-error" id="formError" role="alert"></div>
       </form>
     </div>
   </div>
@@ -1083,12 +1086,35 @@ document.querySelectorAll('.gal-item img').forEach(img => img.onclick = () => { 
 lb.onclick = () => lb.classList.remove('abierto');
 
 /* ===================== FORMULARIO =====================
-   Por ahora solo muestra confirmación. Conectar a un backend,
-   Formspree o EmailJS cuando esté definido. */
-document.getElementById('formContacto').onsubmit = e => {
-  e.preventDefault(); e.target.reset();
-  document.getElementById('formOk').style.display = 'block';
-};
+   Los mensajes llegan por correo mediante Web3Forms (gratis, 250 mensajes al mes).
+   1. Entrar a https://web3forms.com, escribir el correo que debe recibir los mensajes
+      y pulsar "Create Access Key". La clave llega a ese correo.
+   2. Pegarla abajo en WEB3FORMS_KEY. (Es pública por diseño; no es una contraseña.) */
+{
+const WEB3FORMS_KEY = 'PEGAR_AQUI_LA_ACCESS_KEY';
+const form = document.getElementById('formContacto'), ok = document.getElementById('formOk');
+const err = document.getElementById('formError'), btn = document.getElementById('btnEnviar');
+const avisar = (el, txt) => { ok.style.display = err.style.display = 'none'; if (txt) el.textContent = txt; el.style.display = 'block'; };
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (WEB3FORMS_KEY.startsWith('PEGAR')) {
+    avisar(err, 'El formulario aún no está activo. Por ahora escríbenos por WhatsApp.'); return;
+  }
+  const datos = new FormData(form);
+  datos.append('access_key', WEB3FORMS_KEY);
+  datos.append('subject', `Página web INTAE-SUR: ${datos.get('Me interesa')}`);
+  datos.append('from_name', 'Página web INTAE-SUR');
+  btn.disabled = true; const txt = btn.textContent; btn.textContent = 'Enviando…';
+  try {
+    const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: datos, headers: { Accept: 'application/json' } });
+    const j = await r.json();
+    if (!j.success) throw new Error(j.message || 'Error');
+    form.reset(); avisar(ok);
+  } catch {
+    avisar(err, 'No se pudo enviar el mensaje. Revisa tu conexión o escríbenos por WhatsApp.');
+  } finally { btn.disabled = false; btn.textContent = txt; }
+});
+}
 
 document.getElementById('anio').textContent = new Date().getFullYear();
 
