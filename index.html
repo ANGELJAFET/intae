@@ -483,6 +483,51 @@ footer a:hover{color:var(--verde)}
 @media (max-width:980px){.hero{padding-bottom:110px}.hero-arte{grid-row:1;width:min(360px,92%);justify-items:center;margin-bottom:14px}}
 @media (max-width:560px){.anuncio{padding:12px 18px 12px 14px;border-width:3px}.anuncio em{font-size:.8rem}}
 @media (prefers-reduced-motion:reduce){.pulso{animation:none}}
+
+/* =========================================================
+   PANEL DE DETALLE DE CARRERA
+   ========================================================= */
+.carrera{cursor:pointer}
+.carrera:focus-visible{outline:3px solid var(--verde);outline-offset:4px}
+.ver-mas{margin-top:16px;align-self:flex-start;background:none;border:0;padding:0;font:600 .92rem "Poppins",sans-serif;color:var(--verde);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.ver-mas span{transition:transform .25s}
+.carrera:hover .ver-mas span{transform:translateX(4px)}
+.modal{position:fixed;inset:0;z-index:600;display:grid;place-items:center;padding:20px;background:rgba(18,48,30,.45);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.modal.abierto{opacity:1;visibility:visible}
+.modal-caja{width:min(760px,100%);max-height:min(88vh,900px);background:#fff;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 80px rgba(18,48,30,.35);transform:translateY(24px) scale(.97);transition:transform .35s cubic-bezier(.2,.9,.3,1.1)}
+.modal.abierto .modal-caja{transform:none}
+.modal-cab{position:relative;padding:28px 70px 24px 30px;color:#fff;display:flex;gap:18px;align-items:center}
+.modal-cab .ico{width:58px;height:58px;padding:12px;border-radius:16px;background:rgba(255,255,255,.22);flex-shrink:0}
+.modal-cab h3{font-size:clamp(1.25rem,3vw,1.6rem);line-height:1.15;font-weight:800}
+.modal-cab p{opacity:.92;font-size:.92rem;margin-top:4px}
+.modal-cerrar{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.25);color:#fff;font-size:1.5rem;line-height:1;cursor:pointer;display:grid;place-items:center}
+.modal-cerrar:hover{background:rgba(255,255,255,.4)}
+.modal-cuerpo{padding:26px 30px;overflow-y:auto;display:grid;gap:26px}
+.modal-cuerpo h4{color:var(--azul-osc);font-size:1.05rem;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.modal-cuerpo h4::before{content:"";width:8px;height:22px;border-radius:4px;background:var(--verde)}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.anio{background:var(--menta);border-radius:16px;padding:16px 18px}
+.anio strong{display:block;color:var(--verde-osc);font-size:.95rem;margin-bottom:8px}
+.anio ul{list-style:none;display:grid;gap:6px}
+.anio li{font-size:.88rem;color:var(--texto);padding-left:16px;position:relative}
+.anio li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--turquesa)}
+.modal-cuerpo>div>p{color:var(--gris)}
+.campos{display:flex;flex-wrap:wrap;gap:8px}
+.campos span{background:#fff;border:1.5px solid var(--agua);color:var(--verde-osc);font-size:.86rem;font-weight:600;padding:7px 14px;border-radius:999px}
+.nota-ref{font-size:.78rem;color:var(--gris);opacity:.8}
+.modal-pie{padding:16px 30px;border-top:1px solid #e4f1e7;display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap;background:var(--suave)}
+.btn-wa{background:#25d366;color:#fff}
+.btn-wa:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(37,211,102,.35)}
+.btn-wa svg{width:20px;height:20px;fill:#fff}
+.btn-linea{border-color:var(--agua);color:var(--verde-osc);background:#fff}
+.btn-linea:hover{border-color:var(--verde)}
+body.modal-on{overflow:hidden}
+@media (max-width:600px){
+  .modal{padding:0;place-items:end stretch}
+  .modal-caja{max-height:92vh;border-radius:24px 24px 0 0;transform:translateY(100%)}
+  .modal-cab{padding:24px 62px 20px 20px}.modal-cab .ico{width:48px;height:48px;padding:10px}.modal-cuerpo{padding:22px 20px}.modal-pie{padding:14px 20px}
+  .modal-pie .btn{flex:1;justify-content:center;padding:12px 14px;font-size:.95rem;white-space:nowrap}
+}
 </style>
 </head>
 <body class="cargando">
@@ -643,41 +688,66 @@ footer a:hover{color:var(--verde)}
   </div>
   <div class="contenedor">
     <div class="carreras">
-      <article class="carrera c1 revelar">
+      <article class="carrera c1 revelar" data-carrera="adm">
         <div class="carrera-cab"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></div>
         <div class="carrera-cuerpo">
           <h3>BTP en Administración de Empresas</h3>
           <p>Prepara al estudiante para planificar, organizar y dirigir los procesos de una empresa, con bases sólidas en gestión del talento humano, mercadeo y emprendimiento.</p>
           <div class="meta"><span class="chip">3 años</span><span class="chip">Jornada matutina</span></div>
+          <button class="ver-mas" type="button" tabindex="-1">Ver plan de estudios <span>→</span></button>
         </div>
       </article>
-      <article class="carrera c2 revelar">
+      <article class="carrera c2 revelar" data-carrera="inf">
         <div class="carrera-cab"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
         <div class="carrera-cuerpo">
           <h3>BTP en Informática</h3>
           <p>Desarrolla competencias en programación, redes, ofimática y soporte técnico, para que el egresado pueda trabajar en el área tecnológica de cualquier organización.</p>
           <div class="meta"><span class="chip">3 años</span><span class="chip">Laboratorio de cómputo</span></div>
+          <button class="ver-mas" type="button" tabindex="-1">Ver plan de estudios <span>→</span></button>
         </div>
       </article>
-      <article class="carrera c3 revelar">
+      <article class="carrera c3 revelar" data-carrera="con">
         <div class="carrera-cab"><svg class="ico" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
         <div class="carrera-cuerpo">
           <h3>BTP en Contaduría y Finanzas</h3>
           <p>Forma técnicos capaces de llevar registros contables, elaborar estados financieros y apoyar la toma de decisiones económicas de empresas y negocios.</p>
           <div class="meta"><span class="chip">3 años</span><span class="chip">Práctica profesional</span></div>
+          <button class="ver-mas" type="button" tabindex="-1">Ver plan de estudios <span>→</span></button>
         </div>
       </article>
-      <article class="carrera c4 revelar">
+      <article class="carrera c4 revelar" data-carrera="cic">
         <div class="carrera-cab"><svg class="ico" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div>
         <div class="carrera-cuerpo">
           <h3>Ciclo Común / Básica</h3>
           <p>Brinda la formación general que prepara a los estudiantes para elegir con confianza la carrera técnica que continuarán en el bachillerato.</p>
           <div class="meta"><span class="chip">7.° a 9.° grado</span></div>
+          <button class="ver-mas" type="button" tabindex="-1">Ver plan de estudios <span>→</span></button>
         </div>
       </article>
     </div>
   </div>
 </section>
+
+
+<!-- PANEL DE DETALLE DE CARRERA (contenido en el arreglo CARRERAS del script) -->
+<div class="modal" id="modalCarrera" aria-hidden="true">
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-labelledby="mTitulo">
+    <div class="modal-cab" id="mCab">
+      <span id="mIco"></span>
+      <div><h3 id="mTitulo"></h3><p id="mSub"></p></div>
+      <button class="modal-cerrar" id="mCerrar" aria-label="Cerrar">&times;</button>
+    </div>
+    <div class="modal-cuerpo">
+      <div><h4 id="mPlanTit">Plan de estudios</h4><div class="plan" id="mPlan"></div><p class="nota-ref" style="margin-top:10px">Plan referencial; las asignaturas pueden variar según el año lectivo.</p></div>
+      <div><h4 id="mPerfilTit">Perfil del egresado</h4><p id="mPerfil"></p></div>
+      <div><h4 id="mCamposTit">Dónde puede trabajar</h4><div class="campos" id="mCampos"></div></div>
+    </div>
+    <div class="modal-pie">
+      <button class="btn btn-linea" id="mCerrar2">Cerrar</button>
+      <a class="btn btn-wa" id="mWa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Quiero información</a>
+    </div>
+  </div>
+</div>
 
 <!-- =========================================================
      6. ADMISIONES — pasos, requisitos y llamada a la acción
@@ -954,6 +1024,71 @@ document.getElementById('formContacto').onsubmit = e => {
 };
 
 document.getElementById('anio').textContent = new Date().getFullYear();
+
+/* ===================== DETALLE DE CARRERAS =====================
+   Cambiar WA_NUMERO por el WhatsApp real del instituto (formato 504XXXXXXXX). */
+{
+const WA_NUMERO = '50400000000';
+const CARRERAS = {
+  adm: { titulo:'BTP en Administración de Empresas', sub:'3 años · 10.°, 11.° y 12.° grado · Jornada matutina', grad:'linear-gradient(135deg,#3f8f5a,#6fbf88)',
+    plan:[['Primer año',['Fundamentos de administración','Contabilidad general','Matemática financiera','Informática aplicada','Comunicación empresarial']],
+          ['Segundo año',['Gestión del talento humano','Mercadotecnia','Contabilidad de costos','Legislación laboral y mercantil','Estadística']],
+          ['Tercer año',['Emprendimiento y plan de negocios','Administración de ventas','Finanzas básicas','Atención al cliente','Práctica profesional']]],
+    perfil:'El egresado sabe planificar, organizar y controlar las tareas de una empresa. Puede manejar personal, apoyar en ventas y mercadeo, llevar registros básicos y formular un plan de negocios propio, con una actitud ética y emprendedora.',
+    campos:['Asistente administrativo','Recursos humanos','Ventas y atención al cliente','Bancos y cooperativas','Comercio y supermercados','Negocio propio'] },
+  inf: { titulo:'BTP en Informática', sub:'3 años · 10.°, 11.° y 12.° grado · Laboratorio de cómputo', grad:'linear-gradient(135deg,#3f9466,#74c492)',
+    plan:[['Primer año',['Fundamentos de informática','Ofimática','Lógica y algoritmos','Mantenimiento de hardware','Inglés técnico']],
+          ['Segundo año',['Programación','Bases de datos','Redes I','Diseño web','Sistemas operativos']],
+          ['Tercer año',['Desarrollo de aplicaciones','Redes II y soporte técnico','Seguridad informática básica','Proyecto de software','Práctica profesional']]],
+    perfil:'El egresado programa aplicaciones sencillas, diseña páginas web, administra bases de datos, instala y mantiene equipos y redes, y da soporte técnico a usuarios. Sale preparado para trabajar o para seguir una ingeniería en sistemas o computación.',
+    campos:['Soporte técnico','Mantenimiento de equipos','Redes e internet','Desarrollo web','Digitación y ofimática','Centros de cómputo'] },
+  con: { titulo:'BTP en Contaduría y Finanzas', sub:'3 años · 10.°, 11.° y 12.° grado · Práctica profesional', grad:'linear-gradient(135deg,#4d9a63,#82c995)',
+    plan:[['Primer año',['Contabilidad general','Matemática financiera','Documentos mercantiles','Informática aplicada','Redacción comercial']],
+          ['Segundo año',['Contabilidad de sociedades','Contabilidad de costos','Legislación tributaria','Presupuestos','Estadística']],
+          ['Tercer año',['Auditoría básica','Finanzas','Software contable','Planillas y nóminas','Práctica profesional']]],
+    perfil:'El egresado lleva la contabilidad de una empresa o negocio, elabora estados financieros, calcula planillas e impuestos y usa software contable. Trabaja con orden, responsabilidad y honradez en el manejo del dinero.',
+    campos:['Auxiliar contable','Cajero o pagador','Planillas y nóminas','Bancos y financieras','Oficinas contables','Contabilidad de negocios'] },
+  cic: { titulo:'Ciclo Común / Básica', sub:'7.° a 9.° grado · Formación general', grad:'linear-gradient(135deg,#357d58,#6fb894)',
+    plan:[['Áreas de estudio',['Español','Matemáticas','Ciencias Naturales','Estudios Sociales','Inglés']],
+          ['Formación integral',['Educación Física y Deportes','Educación Artística','Tecnología','Orientación vocacional','Formación en valores']]],
+    perfil:'Al terminar el ciclo común, el estudiante tiene las bases académicas y los hábitos de estudio necesarios para el bachillerato, y conoce de cerca las carreras técnicas para elegir con seguridad la que más le gusta.',
+    campos:['BTP en Administración','BTP en Informática','BTP en Contaduría y Finanzas'], camposTit:'Siguiente paso' }
+};
+const modal = document.getElementById('modalCarrera');
+const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let ultimoFoco = null;
+const abrir = (clave, origen) => {
+  const c = CARRERAS[clave]; if (!c) return;
+  ultimoFoco = origen;
+  $('mCab').style.background = c.grad;
+  $('mIco').innerHTML = origen.querySelector('.carrera-cab svg').outerHTML;
+  $('mTitulo').textContent = c.titulo; $('mSub').textContent = c.sub;
+  $('mPlan').innerHTML = c.plan.map(([a, lista]) => `<div class="anio"><strong>${esc(a)}</strong><ul>${lista.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+  $('mPerfil').textContent = c.perfil;
+  $('mCamposTit').textContent = c.camposTit || 'Dónde puede trabajar';
+  $('mCampos').innerHTML = c.campos.map(x => `<span>${esc(x)}</span>`).join('');
+  $('mWa').href = `https://wa.me/${WA_NUMERO}?text=${encodeURIComponent(`Hola, quiero información sobre ${c.titulo} en INTAE-SUR.`)}`;
+  modal.classList.add('abierto'); modal.setAttribute('aria-hidden','false');
+  document.body.classList.add('modal-on');
+  modal.querySelector('.modal-cuerpo').scrollTop = 0;
+  setTimeout(() => $('mCerrar').focus(), 50);
+};
+const cerrar = () => {
+  modal.classList.remove('abierto'); modal.setAttribute('aria-hidden','true');
+  document.body.classList.remove('modal-on');
+  if (ultimoFoco) ultimoFoco.focus();
+};
+document.querySelectorAll('.carrera[data-carrera]').forEach(card => {
+  card.tabIndex = 0; card.setAttribute('role','button');
+  card.addEventListener('click', () => abrir(card.dataset.carrera, card));
+  card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(card.dataset.carrera, card); } });
+});
+$('mCerrar').onclick = cerrar; $('mCerrar2').onclick = cerrar;
+modal.addEventListener('click', e => { if (e.target === modal) cerrar(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('abierto')) cerrar(); });
+}
+
 </script>
 </body>
 </html>
