@@ -688,6 +688,23 @@ body.modal-on{overflow:hidden}
 /* tercer video de graduación */
 .grad-salon{display:block;width:100%;max-width:440px;aspect-ratio:16/9;object-fit:cover;border-radius:18px;margin-top:22px;border:4px solid #fff;box-shadow:0 12px 26px rgba(35,92,58,.22);background:#0f2a1a}
 @media (max-width:860px){.grad-salon{margin-inline:auto}}
+
+/* CONTACTO DIRECTO (sin formulario) */
+.contacto-acciones{background:#fff;border-radius:var(--radio);padding:34px clamp(22px,3vw,36px);box-shadow:var(--sombra);display:flex;flex-direction:column;gap:14px;align-self:start}
+.contacto-acciones h3{color:var(--azul-osc);font-size:1.4rem}
+.contacto-acciones>p{color:var(--gris);margin-bottom:6px}
+.accion{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:16px;text-decoration:none;border:2px solid transparent;transition:transform .2s,box-shadow .2s,border-color .2s;min-height:64px}
+.accion:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(35,92,58,.16)}
+.accion strong{display:block;font-size:1.05rem}
+.accion small{display:block;font-size:.86rem;opacity:.85;overflow-wrap:anywhere}
+.accion-ico{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center}
+.accion-ico svg{width:24px;height:24px}
+.accion-wa{background:#25d366;color:#fff}
+.accion-wa .accion-ico{background:rgba(255,255,255,.22)}.accion-wa svg{fill:#fff}
+.accion-tel{background:var(--menta);color:var(--verde-osc);border-color:rgba(63,158,90,.25)}
+.accion-tel .accion-ico{background:#fff}.accion-tel svg{fill:none;stroke:var(--verde);stroke-width:2}
+.accion-mail{background:#fff;color:var(--verde-osc);border-color:rgba(63,158,90,.25)}
+.accion-mail .accion-ico{background:var(--menta)}.accion-mail svg{fill:none;stroke:var(--verde);stroke-width:2}
 </style>
 </head>
 <body class="cargando">
@@ -1202,7 +1219,7 @@ body.modal-on{overflow:hidden}
   <div class="contenedor centro">
     <span class="etiqueta">Contacto</span>
     <h2 class="titulo">Estamos para atenderte</h2>
-    <p class="intro">Visítanos, llámanos o envíanos un mensaje. Con gusto resolvemos tus consultas sobre matrícula, carreras y horarios.</p>
+    <p class="intro">Visítanos, llámanos o escríbenos. Con gusto resolvemos tus consultas sobre matrícula, carreras y horarios.</p>
   </div>
   <div class="contenedor">
     <div class="contacto-grid">
@@ -1214,20 +1231,22 @@ body.modal-on{overflow:hidden}
         <!-- MAPA: reemplazar el src por el enlace "Insertar mapa" de Google Maps con la ubicación exacta -->
         <iframe class="mapa" src="https://www.google.com/maps?q=Plaza+La+Solidaridad,+Barrio+Guadalupe,+Choluteca,+Honduras&output=embed" loading="lazy" title="Ubicación INTAE-SUR"></iframe>
       </div>
-      <form id="formContacto" class="revelar">
-        <div class="fila">
-          <div><label for="nombre">Nombre completo</label><input id="nombre" name="Nombre" required placeholder="Tu nombre" autocomplete="name"></div>
-          <div><label for="tel">Teléfono</label><input id="tel" name="Teléfono" type="tel" placeholder="0000-0000" autocomplete="tel"></div>
-        </div>
-        <div><label for="correo">Correo electrónico</label><input id="correo" name="email" type="email" required placeholder="correo@ejemplo.com" autocomplete="email"></div>
-        <div><label for="interes">Me interesa</label>
-          <select id="interes" name="Me interesa"><option>Información de matrícula</option><option>Administración de Empresas</option><option>Informática</option><option>Contaduría y Finanzas</option><option>Otro</option></select></div>
-        <div><label for="mensaje">Mensaje</label><textarea id="mensaje" name="Mensaje" required placeholder="Escribe tu consulta"></textarea></div>
-        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
-        <button class="btn btn-azul" type="submit" id="btnEnviar">Enviar mensaje</button>
-        <div class="form-ok" id="formOk" role="status">¡Gracias! Recibimos tu mensaje y te contactaremos pronto.</div>
-        <div class="form-error" id="formError" role="alert"></div>
-      </form>
+      <div class="contacto-acciones revelar">
+        <h3>¿Cómo prefieres comunicarte?</h3>
+        <p>Escoge la opción que te quede más cómoda. Te atendemos en horario de clases.</p>
+        <a class="accion accion-wa" href="https://wa.me/50400000000?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20INTAE-SUR." target="_blank" rel="noopener">
+          <span class="accion-ico"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg></span>
+          <span><strong>Escribir por WhatsApp</strong><small>Respuesta rápida desde tu celular</small></span>
+        </a>
+        <a class="accion accion-tel" href="tel:+50427800144">
+          <span class="accion-ico"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+          <span><strong>Llamar a secretaría</strong><small>2780-0144 · 2780-3316 · 2782-6499</small></span>
+        </a>
+        <a class="accion accion-mail" href="mailto:intaecholuteca@gmail.com?subject=Consulta%20desde%20la%20p%C3%A1gina%20web">
+          <span class="accion-ico"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></span>
+          <span><strong>Enviar un correo</strong><small>intaecholuteca@gmail.com</small></span>
+        </a>
+      </div>
     </div>
   </div>
 </section>
@@ -1338,36 +1357,6 @@ const lb = document.getElementById('lightbox');
 document.querySelectorAll('.gal-item img, .evento-img img').forEach(img => img.onclick = () => { lb.querySelector('img').src = img.src; lb.classList.add('abierto'); });
 lb.onclick = () => lb.classList.remove('abierto');
 
-/* ===================== FORMULARIO =====================
-   Los mensajes llegan por correo mediante Web3Forms (gratis, 250 mensajes al mes).
-   1. Entrar a https://web3forms.com, escribir el correo que debe recibir los mensajes
-      y pulsar "Create Access Key". La clave llega a ese correo.
-   2. Pegarla abajo en WEB3FORMS_KEY. (Es pública por diseño; no es una contraseña.) */
-{
-const WEB3FORMS_KEY = 'PEGAR_AQUI_LA_ACCESS_KEY';
-const form = document.getElementById('formContacto'), ok = document.getElementById('formOk');
-const err = document.getElementById('formError'), btn = document.getElementById('btnEnviar');
-const avisar = (el, txt) => { ok.style.display = err.style.display = 'none'; if (txt) el.textContent = txt; el.style.display = 'block'; };
-form.addEventListener('submit', async e => {
-  e.preventDefault();
-  if (WEB3FORMS_KEY.startsWith('PEGAR')) {
-    avisar(err, 'El formulario aún no está activo. Por ahora escríbenos por WhatsApp.'); return;
-  }
-  const datos = new FormData(form);
-  datos.append('access_key', WEB3FORMS_KEY);
-  datos.append('subject', `Página web INTAE-SUR: ${datos.get('Me interesa')}`);
-  datos.append('from_name', 'Página web INTAE-SUR');
-  btn.disabled = true; const txt = btn.textContent; btn.textContent = 'Enviando…';
-  try {
-    const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: datos, headers: { Accept: 'application/json' } });
-    const j = await r.json();
-    if (!j.success) throw new Error(j.message || 'Error');
-    form.reset(); avisar(ok);
-  } catch {
-    avisar(err, 'No se pudo enviar el mensaje. Revisa tu conexión o escríbenos por WhatsApp.');
-  } finally { btn.disabled = false; btn.textContent = txt; }
-});
-}
 
 document.getElementById('anio').textContent = new Date().getFullYear();
 
