@@ -654,6 +654,22 @@ body.modal-on{overflow:hidden}
 .graduacion-videos video:nth-child(2){transform:translateY(-26px)}
 @media (max-width:860px){.graduacion{grid-template-columns:1fr}.graduacion-videos{justify-content:center}.graduacion-videos video:nth-child(2){transform:none}}
 @media (max-width:420px){.graduacion-videos video{width:46%}}
+
+/* PREMATRÍCULA (video con sonido) */
+.prematricula{display:grid;grid-template-columns:auto minmax(0,1fr);gap:40px;align-items:center;margin-top:46px;background:#fff;border-radius:28px;padding:clamp(22px,4vw,40px);box-shadow:var(--sombra)}
+.pm-video{position:relative;width:clamp(220px,24vw,300px);aspect-ratio:3/4;border-radius:22px;overflow:hidden;background:#0f2a1a;box-shadow:0 18px 36px rgba(35,92,58,.28)}
+.pm-video video{width:100%;height:100%;object-fit:cover;display:block}
+.pm-play{position:absolute;inset:auto 50% 50% auto;transform:translate(50%,50%);display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border:0;border-radius:999px;
+  background:var(--verde);color:#fff;font:700 1rem "Poppins",sans-serif;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.3);transition:transform .2s,background .2s;min-height:44px;white-space:nowrap}
+.pm-play:hover{background:var(--verde-osc);transform:translate(50%,50%) scale(1.05)}
+.pm-play svg{width:20px;height:20px;fill:#fff}
+.pm-video.reproduciendo .pm-play{display:none}
+.pm-texto h3{color:var(--azul-osc);font-size:clamp(1.4rem,2.6vw,1.9rem);line-height:1.15;margin:14px 0 10px}
+.pm-texto p{color:var(--gris)}
+.pm-nota{margin-top:14px;font-size:.9rem;color:var(--verde-osc)!important;font-weight:600}
+@media (max-width:760px){.prematricula{grid-template-columns:1fr;justify-items:center;text-align:center}.pm-video{width:min(320px,100%)}}
+/* galería con 7 fotos */
+.gal-item:nth-child(6){grid-column:auto}
 </style>
 </head>
 <body class="cargando">
@@ -1015,14 +1031,26 @@ body.modal-on{overflow:hidden}
   <div class="contenedor centro">
     <span class="etiqueta">Admisiones 2027</span>
     <h2 class="titulo">¿Cómo ingresar a INTAE-SUR?</h2>
-    <p class="intro">El proceso de matrícula es sencillo. Te acompañamos en cada paso para que asegures tu cupo a tiempo.</p>
+    <p class="intro">La prematrícula es presencial y sencilla. Te acompañamos en cada paso para que asegures tu cupo a tiempo.</p>
   </div>
   <div class="contenedor">
     <div class="pasos">
-      <div class="paso revelar"><h3>Infórmate</h3><p>Visítanos o llámanos para conocer las carreras, jornadas y modalidades del próximo año lectivo.</p></div>
-      <div class="paso revelar"><h3>Reúne documentos</h3><p>Prepara los requisitos solicitados para el grado al que deseas ingresar.</p></div>
-      <div class="paso revelar"><h3>Realiza la matrícula</h3><p>Presenta la documentación en secretaría y completa el formulario de inscripción.</p></div>
-      <div class="paso revelar"><h3>¡Bienvenido!</h3><p>Recibe tu horario, lista de útiles e indicaciones para el inicio de clases.</p></div>
+      <div class="paso revelar"><h3>Visita secretaría</h3><p>Preséntate en secretaría y di que vienes a prematricularte para el próximo año lectivo.</p></div>
+      <div class="paso revelar"><h3>Lleva tus documentos</h3><p>Si vienes de 9.º grado, lleva tu partida de nacimiento y tu boletín de notas hasta el tercer parcial.</p></div>
+      <div class="paso revelar"><h3>Quedas anotado</h3><p>Secretaría registra tu información y tu prematrícula queda anotada.</p></div>
+      <div class="paso revelar"><h3>Matrícula formal</h3><p>La prematrícula no es la matrícula final: regresa en la fecha que te indiquen para formalizarla.</p></div>
+    </div>
+    <div class="prematricula revelar">
+      <div class="pm-video">
+        <video id="pmVideo" src="videos/prematricula-2027.mp4" poster="videos/prematricula-2027.jpg" controls playsinline preload="none" aria-label="Video: proceso de prematrícula 2027 en INTAE-SUR"></video>
+        <button class="pm-play" id="pmPlay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Ver con sonido</button>
+      </div>
+      <div class="pm-texto">
+        <span class="evento-fecha">Prematrícula 2027 · presencial</span>
+        <h3>Mira cómo es la prematrícula</h3>
+        <p>En este video de un minuto, una de nuestras estudiantes te muestra el proceso completo en secretaría: qué decir al llegar, qué documentos llevar si vienes de 9.º grado y cómo queda registrada tu prematrícula.</p>
+        <p class="pm-nota">El video tiene sonido y subtítulos. Dale play y súbele el volumen.</p>
+      </div>
     </div>
     <div class="requisitos">
       <div class="req-caja revelar">
@@ -1053,11 +1081,12 @@ body.modal-on{overflow:hidden}
   <div class="contenedor">
     <div class="gal-grid">
       <figure class="gal-item revelar"><img src="galeria-banda.jpg" alt="Banda de guerra de INTAE-SUR con uniformes verdes y palillonas" style="object-position:50% 40%"><figcaption>Banda de guerra</figcaption></figure>
-      <figure class="gal-item revelar"><img src="fotos/maqueta-eolica.jpg" alt="Estudiantes probando una maqueta de energía eólica" style="object-position:50% 45%"><figcaption>Proyectos de ciencia</figcaption></figure>
+      <figure class="gal-item revelar"><img src="fotos/laboratorio-computo.jpg" alt="Estudiantes en el laboratorio de cómputo durante una presentación" style="object-position:40% 60%"><figcaption>Laboratorio de cómputo</figcaption></figure>
       <figure class="gal-item revelar"><img src="fotos/capacitacion-ccisur.jpg" alt="Estudiantes de BTP en Contaduría y Finanzas en la capacitación auspiciada por CCISUR e INFOP" style="object-position:50% 40%"><figcaption>Capacitación con CCISUR e INFOP</figcaption></figure>
       <figure class="gal-item revelar"><img src="galeria-deportes.jpg" alt="Equipo femenino de fútbol con trofeo y medallas" style="object-position:28% 50%"><figcaption>Deportes</figcaption></figure>
       <figure class="gal-item revelar"><img src="fotos/prom-2026.jpg" alt="Decoración con letras iluminadas PROM 2026" style="object-position:50% 45%"><figcaption>Prom 2026</figcaption></figure>
       <figure class="gal-item revelar"><img src="galeria-folklore.jpg" alt="Cuadro de danza folklórica en el Festival Nacional Folklórico La Tusa 2026" style="object-position:55% 60%"><figcaption>Festival folklórico La Tusa 2026</figcaption></figure>
+    <figure class="gal-item revelar"><img src="fotos/maqueta-eolica.jpg" alt="Estudiantes probando una maqueta de energía eólica" style="object-position:50% 45%"><figcaption>Proyectos de ciencia</figcaption></figure>
     </div>
   </div>
 </section>
@@ -1308,6 +1337,17 @@ form.addEventListener('submit', async e => {
 }
 
 document.getElementById('anio').textContent = new Date().getFullYear();
+
+/* Video de prematrícula: botón para reproducir con sonido */
+{
+const v = document.getElementById('pmVideo'), b = document.getElementById('pmPlay');
+if (v && b) {
+  b.addEventListener('click', () => { v.muted = false; v.volume = 1; v.play().catch(()=>{}); });
+  v.addEventListener('play', () => v.parentElement.classList.add('reproduciendo'));
+  v.addEventListener('ended', () => v.parentElement.classList.remove('reproduciendo'));
+}
+}
+
 
 /* Videos: solo se reproducen cuando están a la vista */
 {
