@@ -834,6 +834,24 @@ body.modal-on{overflow:hidden}
   .cl-avatar{width:54px;height:54px}
 }
 @media (prefers-reduced-motion:reduce){.cl-avatar::after{animation:none;opacity:0}}
+
+/* ===== Pasarelas (carruseles de tarjetas) ===== */
+.pasarela{position:relative;width:100%;min-width:0;align-self:stretch}
+.pas-pista{display:flex!important;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:12px 4px 20px;margin-left:-4px;margin-right:-4px;scrollbar-width:none;--por:3}
+.pas-pista::-webkit-scrollbar{display:none}
+.pas-pista>*{flex:0 0 calc((100% - (var(--por) - 1)*18px)/var(--por));scroll-snap-align:start;min-width:0}
+.pasos.pas-pista{--por:4;margin-top:34px}.eventos-grid.pas-pista{margin-top:34px}
+.principios-grid.pas-pista .principio{background:#fff;border-radius:18px;padding:22px 20px;box-shadow:var(--sombra)}
+.pas-ctrl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:6px}
+.pas-ctrl.oculto{display:none}
+.pas-btn{width:42px;height:42px;border-radius:50%;border:0;background:#fff;color:var(--verde);box-shadow:var(--sombra);cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s,opacity .2s}
+.pas-btn:hover{background:var(--verde);color:#fff}.pas-btn:disabled{opacity:.35;pointer-events:none}
+.pas-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.pas-puntos{display:flex;gap:7px}
+.pas-puntos button{width:9px;height:9px;padding:0;border:0;border-radius:9px;background:#c9e4cc;cursor:pointer;transition:width .3s,background .3s}
+.pas-puntos button.on{width:26px;background:var(--verde)}
+@media (max-width:980px){.pas-pista,.pasos.pas-pista{--por:2}}
+@media (max-width:600px){.pas-pista>*{flex-basis:86%}}
 </style>
 </head>
 <body class="cargando">
@@ -1847,6 +1865,38 @@ modal.addEventListener('click', e => { if (e.target === modal) cerrar(); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('abierto')) cerrar(); });
 }
 
+</script>
+<script>
+/* Pasarelas */
+(function(){
+  var sel='.valores-grid,.principios-grid,.eventos-grid,.pasos';
+  var flecha=function(d){return '<svg viewBox="0 0 24 24"><path d="'+(d<0?'M15 5l-7 7 7 7':'M9 5l7 7-7 7')+'"/></svg>'};
+  var quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll(sel).forEach(function(pista){
+    pista.classList.add('pas-pista');
+    pista.querySelectorAll('.revelar').forEach(function(e){e.classList.add('visible')});
+    var envol=document.createElement('div');envol.className='pasarela';
+    pista.parentNode.insertBefore(envol,pista);envol.appendChild(pista);
+    var ctrl=document.createElement('div');ctrl.className='pas-ctrl';
+    ctrl.innerHTML='<button class="pas-btn" type="button" aria-label="Anterior">'+flecha(-1)+'</button><div class="pas-puntos"></div><button class="pas-btn" type="button" aria-label="Siguiente">'+flecha(1)+'</button>';
+    envol.appendChild(ctrl);
+    var b=ctrl.querySelectorAll('.pas-btn'),puntos=ctrl.querySelector('.pas-puntos'),n=0;
+    function paginas(){return Math.max(1,Math.round(pista.scrollWidth/pista.clientWidth))}
+    function actual(){var m=pista.scrollWidth-pista.clientWidth;return m<=2?0:Math.round(pista.scrollLeft/m*(n-1))}
+    function ir(i){var m=pista.scrollWidth-pista.clientWidth;pista.scrollTo({left:n>1?m*i/(n-1):0})}
+    function pintar(){var a=actual();[].forEach.call(puntos.children,function(p,i){p.classList.toggle('on',i===a)});b[0].disabled=a===0;b[1].disabled=a>=n-1}
+    function armar(){n=paginas();puntos.innerHTML='';ctrl.classList.toggle('oculto',n<2);
+      for(var i=0;i<n;i++){var p=document.createElement('button');p.type='button';p.setAttribute('aria-label','Ir a la página '+(i+1));(function(i){p.onclick=function(){ir(i)}})(i);puntos.appendChild(p)}pintar()}
+    b[0].onclick=function(){ir(Math.max(0,actual()-1))};b[1].onclick=function(){ir(Math.min(n-1,actual()+1))};
+    var t;pista.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(pintar,60)},{passive:true});
+    addEventListener('resize',armar);armar();
+    if(!quieto&&pista.matches('.valores-grid,.principios-grid')){
+      var pausa=false;envol.addEventListener('mouseenter',function(){pausa=true});envol.addEventListener('mouseleave',function(){pausa=false});
+      pista.addEventListener('touchstart',function(){pausa=true},{passive:true});
+      setInterval(function(){if(!pausa&&n>1&&!document.hidden){var a=actual();ir(a>=n-1?0:a+1)}},5000);
+    }
+  });
+})();
 </script>
 </body>
 </html>
