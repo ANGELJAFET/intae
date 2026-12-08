@@ -625,11 +625,6 @@ body.modal-on{overflow:hidden}
 .nota-extra[hidden]{display:none}
 .req-caja .tels a{color:var(--verde-osc);font-weight:600}
 @media (max-width:760px){.modalidades-grid{grid-template-columns:1fr}.detalles>div{grid-template-columns:1fr;gap:2px}}
-/* galería solo con fotos reales */
-.gal-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:220px}
-.gal-item:nth-child(1){grid-column:span 2;grid-row:span 2}
-.gal-item:nth-child(2),.gal-item:nth-child(3){grid-column:auto;grid-row:auto}
-@media (max-width:600px){.gal-grid{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.gal-item:nth-child(1){grid-column:span 2;grid-row:span 1}}
 </style>
 </head>
 <body class="cargando">
@@ -1028,7 +1023,13 @@ body.modal-on{overflow:hidden}
   <div class="contenedor">
     <div class="gal-grid">
       <figure class="gal-item revelar"><img src="galeria-banda.jpg" alt="Banda de guerra de INTAE-SUR con uniformes verdes y palillonas" style="object-position:50% 40%"><figcaption>Banda de guerra</figcaption></figure>
+      <!-- FOTO DE EJEMPLO: reemplazar por una foto real -->
+      <figure class="gal-item revelar"><img src="https://images.unsplash.com/photo-1588072432836-e10032774350?w=600&q=70" alt=""><figcaption>Laboratorio de cómputo</figcaption></figure>
+      <!-- FOTO DE EJEMPLO: reemplazar por una foto real -->
+      <figure class="gal-item revelar"><img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=600&q=70" alt=""><figcaption>Clases prácticas</figcaption></figure>
       <figure class="gal-item revelar"><img src="galeria-deportes.jpg" alt="Equipo femenino de fútbol con trofeo y medallas" style="object-position:28% 50%"><figcaption>Deportes</figcaption></figure>
+      <!-- FOTO DE EJEMPLO: reemplazar por una foto real -->
+      <figure class="gal-item revelar"><img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=600&q=70" alt=""><figcaption>Graduación</figcaption></figure>
       <figure class="gal-item revelar"><img src="galeria-folklore.jpg" alt="Cuadro de danza folklórica en el Festival Nacional Folklórico La Tusa 2026" style="object-position:55% 60%"><figcaption>Festival folklórico La Tusa 2026</figcaption></figure>
     </div>
   </div>
@@ -1099,6 +1100,13 @@ body.modal-on{overflow:hidden}
       <div>
         <div class="pie-marca"><img src="logo-intae.png" alt="">INTAE-SUR</div>
         <p style="font-size:.93rem">Instituto Tecnológico en Administración de Empresas del Sur. Formando profesionales para el desarrollo de la zona sur de Honduras.</p>
+        <!-- REDES: reemplazar cada href="#" por el enlace real -->
+        <div class="redes">
+          <a href="#" aria-label="Facebook"><svg class="ico" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5"/></svg></a>
+          <a href="#" aria-label="TikTok"><svg class="ico" viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V2c.5 2.5 2.5 4.5 5 5"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></a>
+        </div>
       </div>
       <div><h4>Institución</h4><ul><li><a href="#nosotros">Quiénes somos</a></li><li><a href="#nosotros">Misión y visión</a></li><li><a href="#valores">Valores</a></li><li><a href="#galeria">Vida estudiantil</a></li></ul></div>
       <div><h4>Académico</h4><ul><li><a href="#oferta">Oferta académica</a></li><li><a href="#admisiones">Admisiones</a></li><li><a href="#faq">Preguntas frecuentes</a></li></ul></div>
