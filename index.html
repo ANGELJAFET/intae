@@ -625,6 +625,22 @@ body.modal-on{overflow:hidden}
 .nota-extra[hidden]{display:none}
 .req-caja .tels a{color:var(--verde-osc);font-weight:600}
 @media (max-width:760px){.modalidades-grid{grid-template-columns:1fr}.detalles>div{grid-template-columns:1fr;gap:2px}}
+
+/* =========================================================
+   EVENTOS Y LOGROS
+   ========================================================= */
+.eventos-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:46px}
+.evento{background:#fff;border-radius:var(--radio);overflow:hidden;box-shadow:var(--sombra);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.evento:hover{transform:translateY(-6px);box-shadow:0 18px 38px rgba(35,92,58,.18)}
+.evento-img{aspect-ratio:4/3;overflow:hidden;cursor:zoom-in;background:var(--menta)}
+.evento-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.evento:hover .evento-img img{transform:scale(1.05)}
+.evento-cuerpo{padding:22px 24px 26px}
+.evento-fecha{display:inline-block;background:var(--menta);color:var(--verde-osc);font-size:.78rem;font-weight:700;padding:5px 12px;border-radius:999px}
+.evento h3{color:var(--azul-osc);font-size:1.12rem;line-height:1.3;margin:12px 0 8px}
+.evento p{color:var(--gris);font-size:.93rem}
+@media (max-width:900px){.eventos-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.eventos-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body class="cargando">
@@ -709,6 +725,7 @@ body.modal-on{overflow:hidden}
       <li><a href="#oferta">Oferta académica</a></li>
       <li><a href="#admisiones">Admisiones</a></li>
       <li><a href="#galeria">Vida estudiantil</a></li>
+      <li><a href="#eventos">Eventos</a></li>
       <li><a href="#contacto">Contacto</a></li>
       <li><a href="#admisiones" class="btn btn-pri">Matricúlate</a></li>
     </ul>
@@ -1023,18 +1040,53 @@ body.modal-on{overflow:hidden}
   <div class="contenedor">
     <div class="gal-grid">
       <figure class="gal-item revelar"><img src="galeria-banda.jpg" alt="Banda de guerra de INTAE-SUR con uniformes verdes y palillonas" style="object-position:50% 40%"><figcaption>Banda de guerra</figcaption></figure>
-      <!-- FOTO DE EJEMPLO: reemplazar por una foto real -->
-      <figure class="gal-item revelar"><img src="https://images.unsplash.com/photo-1588072432836-e10032774350?w=600&q=70" alt=""><figcaption>Laboratorio de cómputo</figcaption></figure>
-      <!-- FOTO DE EJEMPLO: reemplazar por una foto real -->
-      <figure class="gal-item revelar"><img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=600&q=70" alt=""><figcaption>Clases prácticas</figcaption></figure>
+      <figure class="gal-item revelar"><img src="fotos/maqueta-eolica.jpg" alt="Estudiantes probando una maqueta de energía eólica" style="object-position:50% 45%"><figcaption>Proyectos de ciencia</figcaption></figure>
+      <figure class="gal-item revelar"><img src="fotos/capacitacion-ccisur.jpg" alt="Estudiantes de BTP en Contaduría y Finanzas en la capacitación auspiciada por CCISUR e INFOP" style="object-position:50% 40%"><figcaption>Capacitación con CCISUR e INFOP</figcaption></figure>
       <figure class="gal-item revelar"><img src="galeria-deportes.jpg" alt="Equipo femenino de fútbol con trofeo y medallas" style="object-position:28% 50%"><figcaption>Deportes</figcaption></figure>
-      <!-- FOTO DE EJEMPLO: reemplazar por una foto real -->
-      <figure class="gal-item revelar"><img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=600&q=70" alt=""><figcaption>Graduación</figcaption></figure>
+      <figure class="gal-item revelar"><img src="fotos/prom-2026.jpg" alt="Decoración con letras iluminadas PROM 2026" style="object-position:50% 45%"><figcaption>Prom 2026</figcaption></figure>
       <figure class="gal-item revelar"><img src="galeria-folklore.jpg" alt="Cuadro de danza folklórica en el Festival Nacional Folklórico La Tusa 2026" style="object-position:55% 60%"><figcaption>Festival folklórico La Tusa 2026</figcaption></figure>
     </div>
   </div>
 </section>
 <div class="lightbox" id="lightbox"><img src="" alt=""></div>
+
+<!-- =========================================================
+     8. EVENTOS Y LOGROS
+     ========================================================= -->
+<section id="eventos" class="fondo-puntos">
+  <div class="contenedor centro">
+    <span class="etiqueta">Eventos y logros</span>
+    <h2 class="titulo">Lo que hemos vivido en 2026</h2>
+  </div>
+  <div class="contenedor">
+    <div class="eventos-grid">
+      <article class="evento revelar">
+        <div class="evento-img"><img src="fotos/festival-cancion-2026.jpg" alt="Afiche del II Festival Departamental de la Canción Popular El Gigante Verde 2026" style="object-position:50% 30%"></div>
+        <div class="evento-cuerpo">
+          <span class="evento-fecha">8 de julio de 2026 · INTAE-SUR</span>
+          <h3>II Festival Departamental de la Canción Popular «El Gigante Verde»</h3>
+          <p>Fuimos sede del segundo festival departamental de la canción popular, edición M.Sc. Trinidad Guevara, bajo el lema «La música nos une, la cultura nos identifica».</p>
+        </div>
+      </article>
+      <article class="evento revelar">
+        <div class="evento-img"><img src="fotos/trofeos-huellas.jpg" alt="Trofeos del VI Concurso Nacional Folklórico Huellas de Mi Tierra" style="object-position:50% 70%"></div>
+        <div class="evento-cuerpo">
+          <span class="evento-fecha">29 de agosto de 2026 · Catacamas</span>
+          <h3>VI Concurso Nacional Folklórico Huellas de Mi Tierra</h3>
+          <p>Nuestro cuadro de danza folklórica participó en el sexto concurso nacional, en el Polideportivo Ramón Díaz López de Catacamas, y regresó a casa con varios trofeos.</p>
+        </div>
+      </article>
+      <article class="evento revelar">
+        <div class="evento-img"><img src="fotos/camisa-15-aniversario.jpg" alt="Camisa conmemorativa del 15 aniversario de INTAE-SUR" style="object-position:50% 40%"></div>
+        <div class="evento-cuerpo">
+          <span class="evento-fecha">2011 – 2026</span>
+          <h3>15 años de fundación</h3>
+          <p>En 2026 celebramos 15 años desde nuestra fundación oficial, con una camisa conmemorativa que lleva los colores y la mascota de la institución.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
 
 <!-- =========================================================
      10. PREGUNTAS FRECUENTES
@@ -1108,7 +1160,7 @@ body.modal-on{overflow:hidden}
           <a href="#" aria-label="YouTube"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></a>
         </div>
       </div>
-      <div><h4>Institución</h4><ul><li><a href="#nosotros">Quiénes somos</a></li><li><a href="#nosotros">Misión y visión</a></li><li><a href="#valores">Valores</a></li><li><a href="#galeria">Vida estudiantil</a></li></ul></div>
+      <div><h4>Institución</h4><ul><li><a href="#nosotros">Quiénes somos</a></li><li><a href="#nosotros">Misión y visión</a></li><li><a href="#valores">Valores</a></li><li><a href="#galeria">Vida estudiantil</a></li><li><a href="#eventos">Eventos y logros</a></li></ul></div>
       <div><h4>Académico</h4><ul><li><a href="#oferta">Oferta académica</a></li><li><a href="#admisiones">Admisiones</a></li><li><a href="#faq">Preguntas frecuentes</a></li></ul></div>
       <div><h4>Contacto</h4><ul><li>Barrio Guadalupe, frente a Plaza La Solidaridad, Choluteca</li><li>Tel. 2780-0144 · 2780-3316 · 2782-6499</li></ul></div>
     </div>
@@ -1196,7 +1248,7 @@ document.querySelectorAll('.faq button').forEach(b => b.onclick = () => {
 
 /* ===================== GALERÍA (ampliar foto) ===================== */
 const lb = document.getElementById('lightbox');
-document.querySelectorAll('.gal-item img').forEach(img => img.onclick = () => { lb.querySelector('img').src = img.src; lb.classList.add('abierto'); });
+document.querySelectorAll('.gal-item img, .evento-img img').forEach(img => img.onclick = () => { lb.querySelector('img').src = img.src; lb.classList.add('abierto'); });
 lb.onclick = () => lb.classList.remove('abierto');
 
 /* ===================== FORMULARIO =====================
