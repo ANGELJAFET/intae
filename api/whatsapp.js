@@ -53,7 +53,11 @@ async function llamarAPI(payload) {
     headers: { Authorization: `Bearer ${process.env.WHATSAPP_TOKEN}`, 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
   });
-  if (!r.ok) console.error('Error de WhatsApp API', r.status, await r.text());
+  if (!r.ok) {
+    let detalle = await r.text();
+    try { const e = JSON.parse(detalle).error || {}; detalle = `código ${e.code}${e.error_subcode ? '/' + e.error_subcode : ''} · ${e.message}${e.error_data && e.error_data.details ? ' · ' + e.error_data.details : ''}`; } catch {}
+    console.error(`Error de WhatsApp API ${r.status} → ${detalle} | tipo: ${payload.type || payload.status} | para: ${payload.to || '-'}`);
+  }
   return r;
 }
 
