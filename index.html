@@ -599,6 +599,37 @@ body.modal-on{overflow:hidden}
 @media (max-width:980px){.valores-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.principios-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.mv-grid,.valores-grid,.principios-grid{grid-template-columns:1fr}.bloque-valores{margin-top:56px}}
 .tels a{color:inherit;text-decoration:none;white-space:nowrap}.tels a:hover{color:var(--verde)}
+
+/* =========================================================
+   OFERTA ACADÉMICA COMPLETA, MODALIDADES Y RESEÑA
+   ========================================================= */
+.grupo-carreras{margin-top:52px}
+.grupo-cab{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;border-bottom:2px solid rgba(63,158,90,.25);padding-bottom:12px}
+.grupo-cab h3{color:var(--azul-osc);font-size:1.3rem}
+.grupo-cab p{color:var(--gris);font-size:.93rem}
+.grupo-carreras .carreras{margin-top:24px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.carrera-cab{height:110px}
+.modalidades{margin-top:60px;background:#fff;border-radius:24px;padding:30px clamp(20px,4vw,40px);box-shadow:var(--sombra)}
+.modalidades h3{color:var(--azul-osc);font-size:1.3rem;margin-bottom:20px;text-align:center}
+.modalidades-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.modalidad{display:flex;gap:16px;align-items:flex-start;background:var(--menta);border-radius:18px;padding:22px}
+.modalidad .ico{flex:none;width:50px;height:50px;padding:11px;border-radius:14px;background:#fff;color:var(--verde)}
+.modalidad h4{color:var(--verde-osc);font-size:1.05rem;margin-bottom:4px}
+.modalidad p{color:var(--texto);font-size:.93rem}
+.modalidad strong{color:var(--verde-osc)}
+.detalles{display:grid;gap:10px}
+.detalles>div{display:grid;grid-template-columns:170px 1fr;gap:12px;background:var(--menta);border-radius:12px;padding:12px 16px}
+.detalles dt{font-weight:700;color:var(--verde-osc);font-size:.9rem}
+.detalles dd{color:var(--texto);font-size:.92rem}
+.nota-extra{background:#fff7d6;border-left:4px solid #e0b000;border-radius:10px;padding:12px 16px;color:#5c4a00;font-size:.92rem}
+.nota-extra[hidden]{display:none}
+.req-caja .tels a{color:var(--verde-osc);font-weight:600}
+@media (max-width:760px){.modalidades-grid{grid-template-columns:1fr}.detalles>div{grid-template-columns:1fr;gap:2px}}
+/* galería solo con fotos reales */
+.gal-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:220px}
+.gal-item:nth-child(1){grid-column:span 2;grid-row:span 2}
+.gal-item:nth-child(2),.gal-item:nth-child(3){grid-column:auto;grid-row:auto}
+@media (max-width:600px){.gal-grid{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.gal-item:nth-child(1){grid-column:span 2;grid-row:span 1}}
 </style>
 </head>
 <body class="cargando">
@@ -683,7 +714,6 @@ body.modal-on{overflow:hidden}
       <li><a href="#oferta">Oferta académica</a></li>
       <li><a href="#admisiones">Admisiones</a></li>
       <li><a href="#galeria">Vida estudiantil</a></li>
-      <li><a href="#noticias">Noticias</a></li>
       <li><a href="#contacto">Contacto</a></li>
       <li><a href="#admisiones" class="btn btn-pri">Matricúlate</a></li>
     </ul>
@@ -702,7 +732,7 @@ body.modal-on{overflow:hidden}
       <span class="etiqueta" style="color:var(--verde)">Choluteca, Honduras</span>
       <h1>Formamos los <span>profesionales</span> que impulsan el sur</h1>
       <!-- TEXTO DE EJEMPLO: reemplazar con la presentación real -->
-      <p>En el Instituto Tecnológico en Administración de Empresas del Sur preparamos a jóvenes con formación técnica, valores y visión emprendedora para que salgan listos a trabajar, continuar estudios universitarios o iniciar su propio negocio.</p>
+      <p>En el Instituto Tecnológico en Administración de Empresas del Sur preparamos a jóvenes y adultos con formación técnica, valores y visión emprendedora para que salgan listos a trabajar, continuar estudios universitarios o iniciar su propio negocio.</p>
       <div class="hero-btns">
         <a href="#oferta" class="btn btn-pri">Ver carreras</a>
         <a href="#contacto" class="btn btn-sec">Contáctanos</a>
@@ -731,10 +761,10 @@ body.modal-on{overflow:hidden}
 <section class="cifras">
   <div class="contenedor">
     <div class="cifras-grid revelar">
-      <div class="cifra"><strong data-num="25" data-pre="+">0</strong><span>Años de trayectoria</span></div>
-      <div class="cifra"><strong data-num="600" data-pre="+">0</strong><span>Estudiantes activos</span></div>
-      <div class="cifra"><strong data-num="4">0</strong><span>Carreras técnicas</span></div>
-      <div class="cifra"><strong data-num="3000" data-pre="+">0</strong><span>Egresados</span></div>
+      <div class="cifra"><strong data-num="2011" data-anio>0</strong><span>Año de fundación</span></div>
+      <div class="cifra"><strong data-num="2000" data-pre="+">0</strong><span>Estudiantes</span></div>
+      <div class="cifra"><strong data-num="9">0</strong><span>Programas de estudio</span></div>
+      <div class="cifra"><strong data-num="2">0</strong><span>Modalidades: presencial y a distancia</span></div>
     </div>
   </div>
 </section>
@@ -748,13 +778,14 @@ body.modal-on{overflow:hidden}
       <div class="nosotros-img revelar">
         <!-- FOTO real del instituto (recorte de la vista aérea) -->
         <img src="intae-campus.jpg" alt="Vista aérea del edificio y canchas techadas de INTAE-SUR">
-        <div class="nosotros-badge"><strong>Desde 19XX</strong><span>educando en Choluteca</span></div>
+        <div class="nosotros-badge"><strong>Desde 2011</strong><span>con raíces desde 1992</span></div>
       </div>
       <div class="nosotros-texto revelar">
         <span class="etiqueta">Quiénes somos</span>
-        <h2 class="titulo">Una institución con tradición y visión de futuro</h2>
-        <p>El Instituto Tecnológico en Administración de Empresas del Sur es una institución educativa gubernamental del nivel medio, ubicada en el Barrio Guadalupe de Choluteca. Nos dedicamos a la formación integral de jóvenes y adultos con una educación inclusiva, equitativa, innovadora y de calidad.</p>
-        <p>Desarrollamos competencias académicas, tecnológicas, administrativas y empresariales, fomentamos el emprendimiento y la práctica de valores, y formamos ciudadanos responsables y profesionales capaces de contribuir al desarrollo de la región sur y de Honduras.</p>
+        <h2 class="titulo">Más de tres décadas formando a la zona sur</h2>
+        <p>El Instituto Tecnológico en Administración de Empresas del Sur fue fundado oficialmente el 17 de febrero de 2011, pero sus raíces se remontan a 1992. Ese año, el Instituto Técnico Vocacional del Sur implementó el Bachillerato en Administración de Empresas con el modelo de círculos de estudio y clases modulares de los INTAE de Tegucigalpa y San Pedro Sula, en una época en que la Secretaría de Educación impulsaba el emprendimiento creando los INTAE en las distintas regiones del país.</p>
+        <p>En 2010, el Instituto Técnico Vocacional del Sur se trasladó a nuevas instalaciones, lo que abrió paso a la creación independiente de nuestro centro. Desde entonces nos hemos fortalecido con docentes altamente capacitados y con estudiantes de centros hermanos como el Instituto Óscar Andrés Rodríguez y la Escuela Normal Mixta del Sur.</p>
+        <p>Hoy somos una institución educativa gubernamental de nivel medio y un referente en la región sur, con más de 2,000 estudiantes en modalidades pensadas para la juventud y para la población emprendedora y trabajadora.</p>
         <a href="#oferta" class="btn btn-azul" style="margin-top:8px">Conoce nuestra oferta</a>
       </div>
     </div>
@@ -814,47 +845,119 @@ body.modal-on{overflow:hidden}
 <section class="oferta banda banda-azul" id="oferta">
   <div class="contenedor centro">
     <span class="etiqueta">Oferta académica</span>
-    <h2 class="titulo">Carreras pensadas para el mundo laboral</h2>
-    <p class="intro">Cada programa combina teoría y práctica profesional, para que nuestros estudiantes egresen con experiencia real y listos para integrarse a una empresa.</p>
+    <h2 class="titulo">Nueve programas para cada meta</h2>
+    <p class="intro">Desde el tercer ciclo de educación básica hasta bachilleratos técnicos y en ciencias y humanidades, en modalidad presencial y a distancia.</p>
   </div>
   <div class="contenedor">
-    <div class="carreras">
-      <article class="carrera c1 revelar" data-carrera="adm">
-        <div class="carrera-cab"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></div>
+    <div class="grupo-carreras">
+      <div class="grupo-cab revelar"><h3>Educación Básica</h3><p>Tercer ciclo, de 7.º a 9.º grado.</p></div>
+      <div class="carreras">
+      <article class="carrera c1 revelar" data-carrera="bas">
+        <div class="carrera-cab"><svg class="ico" viewBox="0 0 24 24"><path d="M2 5a2 2 0 0 1 2-2h6v18H4a2 2 0 0 1-2-2z"/><path d="M22 5a2 2 0 0 0-2-2h-6v18h6a2 2 0 0 0 2-2z"/></svg></div>
         <div class="carrera-cuerpo">
-          <h3>BTP en Administración de Empresas</h3>
-          <p>Prepara al estudiante para planificar, organizar y dirigir los procesos de una empresa, con bases sólidas en gestión del talento humano, mercadeo y emprendimiento.</p>
-          <div class="meta"><span class="chip">3 años</span><span class="chip">Jornada matutina</span></div>
-          <button class="ver-mas" type="button" tabindex="-1">Ver plan de estudios <span>→</span></button>
+          <h3>Educación Básica</h3>
+          <p>Forma la base académica, científica y en valores de los estudiantes del tercer ciclo, preparándolos con las competencias esenciales para elegir con éxito su carrera de educación media.</p>
+          <div class="meta"><span class="chip">3 años (7.º a 9.º)</span><span class="chip">Presencial · A distancia (ISEMED)</span></div>
+          <button class="ver-mas" type="button" tabindex="-1">Ver detalles <span>→</span></button>
         </div>
       </article>
+      </div>
+    </div>
+    <div class="grupo-carreras">
+      <div class="grupo-cab revelar"><h3>Bachillerato Técnico Profesional (BTP)</h3><p>Duración de 3 años, con formación técnica para el trabajo y la universidad.</p></div>
+      <div class="carreras">
       <article class="carrera c2 revelar" data-carrera="inf">
         <div class="carrera-cab"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
         <div class="carrera-cuerpo">
           <h3>BTP en Informática</h3>
-          <p>Desarrolla competencias en programación, redes, ofimática y soporte técnico, para que el egresado pueda trabajar en el área tecnológica de cualquier organización.</p>
-          <div class="meta"><span class="chip">3 años</span><span class="chip">Laboratorio de cómputo</span></div>
-          <button class="ver-mas" type="button" tabindex="-1">Ver plan de estudios <span>→</span></button>
+          <p>Capacita al estudiante en el desarrollo de software, programación web, mantenimiento preventivo y correctivo de hardware, instalación de redes y administración de bases de datos, preparándolo tanto para el empleo tecnológico como para ingenierías afines.</p>
+          <div class="meta"><span class="chip">3 años</span><span class="chip">Presencial · A distancia (ISEMED)</span></div>
+          <button class="ver-mas" type="button" tabindex="-1">Ver detalles <span>→</span></button>
         </div>
       </article>
-      <article class="carrera c3 revelar" data-carrera="con">
+      <article class="carrera c3 revelar" data-carrera="dis">
+        <div class="carrera-cab"><svg class="ico" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg></div>
+        <div class="carrera-cuerpo">
+          <h3>BTP en Diseño Gráfico</h3>
+          <p>Desarrolla la creatividad y el dominio de herramientas digitales para la comunicación visual.</p>
+          <div class="meta"><span class="chip">3 años</span><span class="chip">Presencial</span></div>
+          <button class="ver-mas" type="button" tabindex="-1">Ver detalles <span>→</span></button>
+        </div>
+      </article>
+      <article class="carrera c4 revelar" data-carrera="adm">
+        <div class="carrera-cab"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></div>
+        <div class="carrera-cuerpo">
+          <h3>BTP en Administración de Empresas</h3>
+          <p>Forma líderes con visión empresarial capaces de gestionar recursos humanos, planificar proyectos, ejecutar estrategias de mercadeo y dirigir procesos administrativos en organizaciones públicas, privadas o emprendimientos propios.</p>
+          <div class="meta"><span class="chip">3 años</span><span class="chip">Presencial · A distancia (ISEMED)</span></div>
+          <button class="ver-mas" type="button" tabindex="-1">Ver detalles <span>→</span></button>
+        </div>
+      </article>
+      <article class="carrera c1 revelar" data-carrera="con">
         <div class="carrera-cab"><svg class="ico" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
         <div class="carrera-cuerpo">
           <h3>BTP en Contaduría y Finanzas</h3>
-          <p>Forma técnicos capaces de llevar registros contables, elaborar estados financieros y apoyar la toma de decisiones económicas de empresas y negocios.</p>
-          <div class="meta"><span class="chip">3 años</span><span class="chip">Práctica profesional</span></div>
-          <button class="ver-mas" type="button" tabindex="-1">Ver plan de estudios <span>→</span></button>
+          <p>Especializa al alumno en el registro contable, análisis de estados financieros, auditoría, cálculo de costos y cumplimiento tributario, brindando una alta empleabilidad en el sector bancario, comercial y corporativo.</p>
+          <div class="meta"><span class="chip">3 años</span><span class="chip">Presencial · A distancia (ISEMED)</span></div>
+          <button class="ver-mas" type="button" tabindex="-1">Ver detalles <span>→</span></button>
         </div>
       </article>
-      <article class="carrera c4 revelar" data-carrera="cic">
-        <div class="carrera-cab"><svg class="ico" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div>
+      <article class="carrera c2 revelar" data-carrera="sal">
+        <div class="carrera-cab"><svg class="ico" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/><path d="M3 12h4l2-3 3 6 2-3h7"/></svg></div>
         <div class="carrera-cuerpo">
-          <h3>Ciclo Común / Básica</h3>
-          <p>Brinda la formación general que prepara a los estudiantes para elegir con confianza la carrera técnica que continuarán en el bachillerato.</p>
-          <div class="meta"><span class="chip">7.° a 9.° grado</span></div>
-          <button class="ver-mas" type="button" tabindex="-1">Ver plan de estudios <span>→</span></button>
+          <h3>BTP en Salud y Nutrición Comunitaria</h3>
+          <p>Prepara promotores de salud con enfoque preventivo y social.</p>
+          <div class="meta"><span class="chip">3 años</span><span class="chip">Presencial</span></div>
+          <button class="ver-mas" type="button" tabindex="-1">Ver detalles <span>→</span></button>
         </div>
       </article>
+      <article class="carrera c3 revelar" data-carrera="coo">
+        <div class="carrera-cab"><svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2"/><path d="M16 3.1a4 4 0 0 1 0 7.8M22 21v-2a4 4 0 0 0-3-3.9"/></svg></div>
+        <div class="carrera-cuerpo">
+          <h3>BTP en Cooperativismo</h3>
+          <p>Enfocado en la economía social y solidaria.</p>
+          <div class="meta"><span class="chip">3 años</span><span class="chip">A distancia (ISEMED)</span></div>
+          <button class="ver-mas" type="button" tabindex="-1">Ver detalles <span>→</span></button>
+        </div>
+      </article>
+      </div>
+    </div>
+    <div class="grupo-carreras">
+      <div class="grupo-cab revelar"><h3>Bachillerato en Ciencias y Humanidades (BCH)</h3><p>Para quienes quieren continuar de inmediato sus estudios universitarios.</p></div>
+      <div class="carreras">
+      <article class="carrera c4 revelar" data-carrera="bchr">
+        <div class="carrera-cab"><svg class="ico" viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></div>
+        <div class="carrera-cuerpo">
+          <h3>BCH Regular</h3>
+          <p>Orientado a brindar una sólida formación científica, humanística y de pensamiento crítico para aquellos jóvenes cuyo objetivo principal es continuar de inmediato sus estudios universitarios en cualquier área del conocimiento.</p>
+          <div class="meta"><span class="chip">2 años</span><span class="chip">Presencial · A distancia (ISEMED)</span></div>
+          <button class="ver-mas" type="button" tabindex="-1">Ver detalles <span>→</span></button>
+        </div>
+      </article>
+      <article class="carrera c1 revelar" data-carrera="bcha">
+        <div class="carrera-cab"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/><path d="M16.5 3.5l2 2"/></svg></div>
+        <div class="carrera-cuerpo">
+          <h3>BCH Acelerado</h3>
+          <p>Programa intensivo dirigido a personas mayores de edad o jóvenes con rezago educativo que desean culminar su educación media en un año calendario para ingresar a la universidad o mejorar su perfil laboral.</p>
+          <div class="meta"><span class="chip">1 año</span><span class="chip">Jornada nocturna</span></div>
+          <button class="ver-mas" type="button" tabindex="-1">Ver detalles <span>→</span></button>
+        </div>
+      </article>
+      </div>
+    </div>
+
+    <div class="modalidades revelar" id="modalidades">
+      <h3>Modalidades y horarios de estudio</h3>
+      <div class="modalidades-grid">
+        <div class="modalidad">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6"/></svg>
+          <div><h4>Sistema presencial</h4><p>Clases regulares de lunes a viernes en tres jornadas flexibles: <strong>matutina, vespertina y nocturna</strong>.</p></div>
+        </div>
+        <div class="modalidad">
+          <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>
+          <div><h4>Sistema a distancia (ISEMED)</h4><p>Para jóvenes y adultos mayores de 15 años que trabajan o necesitan flexibilidad. Tutorías los <strong>sábados de 12:30 m. a 5:30 p. m.</strong> y los <strong>domingos de 7:00 a. m. a 1:20 p. m.</strong></p></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -869,9 +972,9 @@ body.modal-on{overflow:hidden}
       <button class="modal-cerrar" id="mCerrar" aria-label="Cerrar">&times;</button>
     </div>
     <div class="modal-cuerpo">
-      <div><h4 id="mPlanTit">Plan de estudios</h4><div class="plan" id="mPlan"></div><p class="nota-ref" style="margin-top:10px">Plan referencial; las asignaturas pueden variar según el año lectivo.</p></div>
-      <div><h4 id="mPerfilTit">Perfil del egresado</h4><p id="mPerfil"></p></div>
-      <div><h4 id="mCamposTit">Dónde puede trabajar</h4><div class="campos" id="mCampos"></div></div>
+      <div><h4>Descripción</h4><p id="mDesc"></p></div>
+      <div><h4>Detalles</h4><dl class="detalles" id="mDet"></dl></div>
+      <p class="nota-extra" id="mExtra"></p>
     </div>
     <div class="modal-pie">
       <button class="btn btn-linea" id="mCerrar2">Cerrar</button>
@@ -891,7 +994,7 @@ body.modal-on{overflow:hidden}
   </div>
   <div class="contenedor">
     <div class="pasos">
-      <div class="paso revelar"><h3>Infórmate</h3><p>Visítanos o escríbenos para conocer las carreras, horarios y costos del próximo año lectivo.</p></div>
+      <div class="paso revelar"><h3>Infórmate</h3><p>Visítanos o llámanos para conocer las carreras, jornadas y modalidades del próximo año lectivo.</p></div>
       <div class="paso revelar"><h3>Reúne documentos</h3><p>Prepara los requisitos solicitados para el grado al que deseas ingresar.</p></div>
       <div class="paso revelar"><h3>Realiza la matrícula</h3><p>Presenta la documentación en secretaría y completa el formulario de inscripción.</p></div>
       <div class="paso revelar"><h3>¡Bienvenido!</h3><p>Recibe tu horario, lista de útiles e indicaciones para el inicio de clases.</p></div>
@@ -899,8 +1002,7 @@ body.modal-on{overflow:hidden}
     <div class="requisitos">
       <div class="req-caja revelar">
         <h3>Requisitos de matrícula</h3>
-        <!-- TEXTO DE EJEMPLO: confirmar requisitos reales -->
-        <p>Para matricularse se solicita la partida de nacimiento original, una copia de la tarjeta de identidad o RNP del estudiante, el certificado de estudios del último grado aprobado, dos fotografías tamaño carné y una copia de la identidad del padre, madre o encargado. Los estudiantes de traslado deben presentar además la constancia de conducta de su centro anterior.</p>
+        <p>Los requisitos varían según el grado y la modalidad que elijas. Comunícate con secretaría al <span class="tels"><a href="tel:+50427800144">2780-0144</a>, <a href="tel:+50427803316">2780-3316</a> o <a href="tel:+50427826499">2782-6499</a></span>, o visítanos en el Barrio Guadalupe, frente a Plaza La Solidaridad, y te indicamos la documentación que necesitas.</p>
       </div>
       <div class="cta-matricula revelar">
         <div>
@@ -926,58 +1028,12 @@ body.modal-on{overflow:hidden}
   <div class="contenedor">
     <div class="gal-grid">
       <figure class="gal-item revelar"><img src="galeria-banda.jpg" alt="Banda de guerra de INTAE-SUR con uniformes verdes y palillonas" style="object-position:50% 40%"><figcaption>Banda de guerra</figcaption></figure>
-      <figure class="gal-item revelar"><img src="https://images.unsplash.com/photo-1588072432836-e10032774350?w=600&q=70" alt=""><figcaption>Laboratorio de cómputo</figcaption></figure>
-      <figure class="gal-item revelar"><img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=600&q=70" alt=""><figcaption>Clases prácticas</figcaption></figure>
       <figure class="gal-item revelar"><img src="galeria-deportes.jpg" alt="Equipo femenino de fútbol con trofeo y medallas" style="object-position:28% 50%"><figcaption>Deportes</figcaption></figure>
-      <figure class="gal-item revelar"><img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=600&q=70" alt=""><figcaption>Graduación</figcaption></figure>
       <figure class="gal-item revelar"><img src="galeria-folklore.jpg" alt="Cuadro de danza folklórica en el Festival Nacional Folklórico La Tusa 2026" style="object-position:55% 60%"><figcaption>Festival folklórico La Tusa 2026</figcaption></figure>
     </div>
   </div>
 </section>
 <div class="lightbox" id="lightbox"><img src="" alt=""></div>
-
-<!-- =========================================================
-     8. NOTICIAS Y EVENTOS
-     ========================================================= -->
-<section id="noticias" class="fondo-puntos">
-  <div class="contenedor centro">
-    <span class="etiqueta">Noticias y eventos</span>
-    <h2 class="titulo">Lo que está pasando en INTAE-SUR</h2>
-  </div>
-  <div class="contenedor">
-    <div class="noticias-grid">
-      <article class="noticia revelar">
-        <div class="noticia-img"><img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800&q=70" alt=""><div class="fecha">15<small>ENE</small></div></div>
-        <div class="noticia-cuerpo"><h3>Inicio de matrículas 2027</h3><p>Abrimos el proceso de matrícula para el nuevo año lectivo en todas nuestras carreras técnicas.</p><a href="#" class="leer">Leer más →</a></div>
-      </article>
-      <article class="noticia revelar">
-        <div class="noticia-img"><img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=800&q=70" alt=""><div class="fecha">28<small>NOV</small></div></div>
-        <div class="noticia-cuerpo"><h3>Feria de emprendimiento</h3><p>Nuestros estudiantes presentaron proyectos de negocio innovadores ante empresarios de la zona.</p><a href="#" class="leer">Leer más →</a></div>
-      </article>
-      <article class="noticia revelar">
-        <div class="noticia-img"><img src="https://images.unsplash.com/photo-1627556704302-624286467c65?w=800&q=70" alt=""><div class="fecha">10<small>NOV</small></div></div>
-        <div class="noticia-cuerpo"><h3>Graduación promoción 2026</h3><p>Celebramos con orgullo a la nueva promoción de bachilleres técnicos profesionales.</p><a href="#" class="leer">Leer más →</a></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- =========================================================
-     9. TESTIMONIOS
-     ========================================================= -->
-<section class="testimonios banda banda-azul">
-  <div class="contenedor centro">
-    <span class="etiqueta">Testimonios</span>
-    <h2 class="titulo">Lo que dicen nuestros egresados</h2>
-  </div>
-  <div class="contenedor">
-    <div class="test-grid">
-      <div class="test revelar"><p>INTAE-SUR me dio las bases para conseguir mi primer empleo en una empresa de la ciudad. La práctica profesional marcó la diferencia.</p><div class="autor"><div class="avatar">MA</div><div><strong>Nombre del egresado</strong><span>Promoción 20XX · Administración</span></div></div></div>
-      <div class="test revelar"><p>Aprendí a programar y a dar soporte técnico. Hoy sigo estudiando ingeniería y todo lo que vi aquí me ha servido.</p><div class="autor"><div class="avatar">JL</div><div><strong>Nombre del egresado</strong><span>Promoción 20XX · Informática</span></div></div></div>
-      <div class="test revelar"><p>Los maestros siempre nos exigieron dar lo mejor. Gracias a esa disciplina hoy tengo mi propio negocio.</p><div class="autor"><div class="avatar">KR</div><div><strong>Nombre del egresado</strong><span>Promoción 20XX · Contaduría</span></div></div></div>
-    </div>
-  </div>
-</section>
 
 <!-- =========================================================
      10. PREGUNTAS FRECUENTES
@@ -989,10 +1045,11 @@ body.modal-on{overflow:hidden}
   </div>
   <div class="contenedor">
     <div class="faq-lista">
-      <div class="faq"><button>¿Cuándo inician las clases?</button><div class="faq-resp"><p>El año lectivo inicia en febrero, según el calendario oficial de la Secretaría de Educación. Te confirmamos la fecha exacta al momento de matricularte.</p></div></div>
-      <div class="faq"><button>¿Qué jornadas ofrecen?</button><div class="faq-resp"><p>Contamos con jornada matutina y vespertina. La disponibilidad puede variar según la carrera y el grado.</p></div></div>
-      <div class="faq"><button>¿El título tiene validez oficial?</button><div class="faq-resp"><p>Sí. Los títulos de bachillerato técnico profesional están avalados por la Secretaría de Educación de Honduras y permiten continuar estudios universitarios.</p></div></div>
-      <div class="faq"><button>¿Hay becas o descuentos?</button><div class="faq-resp"><p>Ofrecemos facilidades de pago y descuentos por excelencia académica y por hermanos. Consulta en secretaría las condiciones vigentes.</p></div></div>
+      <div class="faq"><button>¿Qué jornadas y modalidades ofrecen?</button><div class="faq-resp"><p>En el sistema presencial hay clases de lunes a viernes en jornada matutina, vespertina y nocturna. En el sistema a distancia (ISEMED) las tutorías son los sábados de 12:30 m. a 5:30 p. m. y los domingos de 7:00 a. m. a 1:20 p. m.</p></div></div>
+      <div class="faq"><button>¿Qué es el sistema ISEMED?</button><div class="faq-resp"><p>Es nuestra modalidad a distancia, pensada para jóvenes y adultos mayores de 15 años que trabajan o necesitan flexibilidad de horario. Se ofrece en Educación Básica, BTP en Informática, Administración de Empresas, Contaduría y Finanzas, Cooperativismo y BCH Regular.</p></div></div>
+      <div class="faq"><button>¿Cuánto dura cada bachillerato?</button><div class="faq-resp"><p>Los Bachilleratos Técnicos Profesionales duran 3 años, el BCH Regular 2 años y el BCH Acelerado 1 año calendario.</p></div></div>
+      <div class="faq"><button>¿Qué es el BCH Acelerado?</button><div class="faq-resp"><p>Es un programa intensivo de un año en jornada nocturna para personas mayores de edad o jóvenes con rezago educativo que desean terminar su educación media. Cuenta con transporte gratuito patrocinado por el alcalde de Choluteca, Heber Aplicano.</p></div></div>
+      <div class="faq"><button>¿Cómo me matriculo?</button><div class="faq-resp"><p>Llámanos al <a href="tel:+50427800144">2780-0144</a>, <a href="tel:+50427803316">2780-3316</a> o <a href="tel:+50427826499">2782-6499</a> o visítanos en el Barrio Guadalupe, frente a Plaza La Solidaridad, y te indicamos los requisitos según el grado y la modalidad que elijas.</p></div></div>
     </div>
   </div>
 </section>
@@ -1011,8 +1068,7 @@ body.modal-on{overflow:hidden}
       <div class="info-lista revelar">
         <div class="info"><svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div><strong>Dirección</strong><span>Barrio Guadalupe, frente a Plaza La Solidaridad, Choluteca, Choluteca</span></div></div>
         <div class="info"><svg class="ico" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><div><strong>Teléfonos</strong><span class="tels"><a href="tel:+50427800144">2780-0144</a> · <a href="tel:+50427803316">2780-3316</a> · <a href="tel:+50427826499">2782-6499</a></span></div></div>
-        <div class="info"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg><div><strong>Correo</strong><span>info@intaesur.edu.hn</span></div></div>
-        <div class="info"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><strong>Horario de atención</strong><span>Lunes a viernes, 7:00 a. m. – 4:00 p. m.</span></div></div>
+        <div class="info"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><strong>Jornadas</strong><span>Presencial: lunes a viernes (matutina, vespertina y nocturna) · ISEMED: sábados y domingos</span></div></div>
         <!-- MAPA: reemplazar el src por el enlace "Insertar mapa" de Google Maps con la ubicación exacta -->
         <iframe class="mapa" src="https://www.google.com/maps?q=Plaza+La+Solidaridad,+Barrio+Guadalupe,+Choluteca,+Honduras&output=embed" loading="lazy" title="Ubicación INTAE-SUR"></iframe>
       </div>
@@ -1043,16 +1099,10 @@ body.modal-on{overflow:hidden}
       <div>
         <div class="pie-marca"><img src="logo-intae.png" alt="">INTAE-SUR</div>
         <p style="font-size:.93rem">Instituto Tecnológico en Administración de Empresas del Sur. Formando profesionales para el desarrollo de la zona sur de Honduras.</p>
-        <div class="redes">
-          <a href="#" aria-label="Facebook"><svg class="ico" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
-          <a href="#" aria-label="Instagram"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5"/></svg></a>
-          <a href="#" aria-label="TikTok"><svg class="ico" viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V2c.5 2.5 2.5 4.5 5 5"/></svg></a>
-          <a href="#" aria-label="YouTube"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></a>
-        </div>
       </div>
-      <div><h4>Institución</h4><ul><li><a href="#nosotros">Quiénes somos</a></li><li><a href="#nosotros">Misión y visión</a></li><li><a href="#valores">Valores</a></li><li><a href="#galeria">Vida estudiantil</a></li><li><a href="#noticias">Noticias</a></li></ul></div>
+      <div><h4>Institución</h4><ul><li><a href="#nosotros">Quiénes somos</a></li><li><a href="#nosotros">Misión y visión</a></li><li><a href="#valores">Valores</a></li><li><a href="#galeria">Vida estudiantil</a></li></ul></div>
       <div><h4>Académico</h4><ul><li><a href="#oferta">Oferta académica</a></li><li><a href="#admisiones">Admisiones</a></li><li><a href="#faq">Preguntas frecuentes</a></li></ul></div>
-      <div><h4>Contacto</h4><ul><li>Barrio Guadalupe, frente a Plaza La Solidaridad, Choluteca</li><li>Tel. 2780-0144 · 2780-3316 · 2782-6499</li><li>info@intaesur.edu.hn</li></ul></div>
+      <div><h4>Contacto</h4><ul><li>Barrio Guadalupe, frente a Plaza La Solidaridad, Choluteca</li><li>Tel. 2780-0144 · 2780-3316 · 2782-6499</li></ul></div>
     </div>
     <div class="pie-final"><span>© <span id="anio"></span> INTAE-SUR. Todos los derechos reservados.</span><span>Los sacrificios de hoy son éxitos del mañana</span></div>
   </div>
@@ -1123,7 +1173,7 @@ const ioNum = new IntersectionObserver(es => es.forEach(e => {
   const el = e.target, fin = +el.dataset.num, pre = el.dataset.pre || '', t0 = performance.now();
   const anim = now => {
     const k = Math.min((now - t0) / 1600, 1), v = Math.round(fin * (1 - Math.pow(1 - k, 3)));
-    el.textContent = pre + v.toLocaleString('es-HN');
+    el.textContent = pre + ('anio' in el.dataset ? String(v) : v.toLocaleString('es-HN'));
     if (k < 1) requestAnimationFrame(anim);
   };
   requestAnimationFrame(anim); ioNum.unobserve(el);
@@ -1179,29 +1229,152 @@ document.getElementById('anio').textContent = new Date().getFullYear();
 {
 const WA_NUMERO = '50400000000';
 const CARRERAS = {
-  adm: { titulo:'BTP en Administración de Empresas', sub:'3 años · 10.°, 11.° y 12.° grado · Jornada matutina', grad:'linear-gradient(135deg,#3f8f5a,#6fbf88)',
-    plan:[['Primer año',['Fundamentos de administración','Contabilidad general','Matemática financiera','Informática aplicada','Comunicación empresarial']],
-          ['Segundo año',['Gestión del talento humano','Mercadotecnia','Contabilidad de costos','Legislación laboral y mercantil','Estadística']],
-          ['Tercer año',['Emprendimiento y plan de negocios','Administración de ventas','Finanzas básicas','Atención al cliente','Práctica profesional']]],
-    perfil:'El egresado sabe planificar, organizar y controlar las tareas de una empresa. Puede manejar personal, apoyar en ventas y mercadeo, llevar registros básicos y formular un plan de negocios propio, con una actitud ética y emprendedora.',
-    campos:['Asistente administrativo','Recursos humanos','Ventas y atención al cliente','Bancos y cooperativas','Comercio y supermercados','Negocio propio'] },
-  inf: { titulo:'BTP en Informática', sub:'3 años · 10.°, 11.° y 12.° grado · Laboratorio de cómputo', grad:'linear-gradient(135deg,#3f9466,#74c492)',
-    plan:[['Primer año',['Fundamentos de informática','Ofimática','Lógica y algoritmos','Mantenimiento de hardware','Inglés técnico']],
-          ['Segundo año',['Programación','Bases de datos','Redes I','Diseño web','Sistemas operativos']],
-          ['Tercer año',['Desarrollo de aplicaciones','Redes II y soporte técnico','Seguridad informática básica','Proyecto de software','Práctica profesional']]],
-    perfil:'El egresado programa aplicaciones sencillas, diseña páginas web, administra bases de datos, instala y mantiene equipos y redes, y da soporte técnico a usuarios. Sale preparado para trabajar o para seguir una ingeniería en sistemas o computación.',
-    campos:['Soporte técnico','Mantenimiento de equipos','Redes e internet','Desarrollo web','Digitación y ofimática','Centros de cómputo'] },
-  con: { titulo:'BTP en Contaduría y Finanzas', sub:'3 años · 10.°, 11.° y 12.° grado · Práctica profesional', grad:'linear-gradient(135deg,#4d9a63,#82c995)',
-    plan:[['Primer año',['Contabilidad general','Matemática financiera','Documentos mercantiles','Informática aplicada','Redacción comercial']],
-          ['Segundo año',['Contabilidad de sociedades','Contabilidad de costos','Legislación tributaria','Presupuestos','Estadística']],
-          ['Tercer año',['Auditoría básica','Finanzas','Software contable','Planillas y nóminas','Práctica profesional']]],
-    perfil:'El egresado lleva la contabilidad de una empresa o negocio, elabora estados financieros, calcula planillas e impuestos y usa software contable. Trabaja con orden, responsabilidad y honradez en el manejo del dinero.',
-    campos:['Auxiliar contable','Cajero o pagador','Planillas y nóminas','Bancos y financieras','Oficinas contables','Contabilidad de negocios'] },
-  cic: { titulo:'Ciclo Común / Básica', sub:'7.° a 9.° grado · Formación general', grad:'linear-gradient(135deg,#357d58,#6fb894)',
-    plan:[['Áreas de estudio',['Español','Matemáticas','Ciencias Naturales','Estudios Sociales','Inglés']],
-          ['Formación integral',['Educación Física y Deportes','Educación Artística','Tecnología','Orientación vocacional','Formación en valores']]],
-    perfil:'Al terminar el ciclo común, el estudiante tiene las bases académicas y los hábitos de estudio necesarios para el bachillerato, y conoce de cerca las carreras técnicas para elegir con seguridad la que más le gusta.',
-    campos:['BTP en Administración','BTP en Informática','BTP en Contaduría y Finanzas'], camposTit:'Siguiente paso' }
+ "bas": {
+  "titulo": "Educación Básica",
+  "sub": "7.º a 9.º grado · Duración: 3 años (7.º a 9.º)",
+  "grad": "linear-gradient(135deg,#3f8f5a,#6fbf88)",
+  "desc": "Forma la base académica, científica y en valores de los estudiantes del tercer ciclo, preparándolos con las competencias esenciales para elegir con éxito su carrera de educación media.",
+  "dur": "3 años (7.º a 9.º)",
+  "hor": [
+   [
+    "Presencial",
+    "Lunes a viernes · matutina, vespertina o nocturna"
+   ],
+   [
+    "A distancia (ISEMED)",
+    "Sábados 12:30 m. – 5:30 p. m. · Domingos 7:00 a. m. – 1:20 p. m."
+   ]
+  ],
+  "extra": ""
+ },
+ "inf": {
+  "titulo": "BTP en Informática",
+  "sub": "Duración: 3 años",
+  "grad": "linear-gradient(135deg,#3f9466,#74c492)",
+  "desc": "Capacita al estudiante en el desarrollo de software, programación web, mantenimiento preventivo y correctivo de hardware, instalación de redes y administración de bases de datos, preparándolo tanto para el empleo tecnológico como para ingenierías afines.",
+  "dur": "3 años",
+  "hor": [
+   [
+    "Presencial",
+    "Lunes a viernes · matutina, vespertina o nocturna"
+   ],
+   [
+    "A distancia (ISEMED)",
+    "Sábados 12:30 m. – 5:30 p. m. · Domingos 7:00 a. m. – 1:20 p. m."
+   ]
+  ],
+  "extra": ""
+ },
+ "dis": {
+  "titulo": "BTP en Diseño Gráfico",
+  "sub": "Duración: 3 años",
+  "grad": "linear-gradient(135deg,#4d9a63,#82c995)",
+  "desc": "Desarrolla la creatividad y el dominio de herramientas digitales para la comunicación visual. Los egresados aprenden ilustración digital, identidad corporativa (branding), fotografía, edición multimedia y diseño publicitario.",
+  "dur": "3 años",
+  "hor": [
+   [
+    "Presencial",
+    "Lunes a viernes · matutina, vespertina o nocturna"
+   ]
+  ],
+  "extra": ""
+ },
+ "adm": {
+  "titulo": "BTP en Administración de Empresas",
+  "sub": "Duración: 3 años",
+  "grad": "linear-gradient(135deg,#357d58,#6fb894)",
+  "desc": "Forma líderes con visión empresarial capaces de gestionar recursos humanos, planificar proyectos, ejecutar estrategias de mercadeo y dirigir procesos administrativos en organizaciones públicas, privadas o emprendimientos propios.",
+  "dur": "3 años",
+  "hor": [
+   [
+    "Presencial",
+    "Lunes a viernes · matutina, vespertina o nocturna"
+   ],
+   [
+    "A distancia (ISEMED)",
+    "Sábados 12:30 m. – 5:30 p. m. · Domingos 7:00 a. m. – 1:20 p. m."
+   ]
+  ],
+  "extra": ""
+ },
+ "con": {
+  "titulo": "BTP en Contaduría y Finanzas",
+  "sub": "Duración: 3 años",
+  "grad": "linear-gradient(135deg,#3f8f5a,#6fbf88)",
+  "desc": "Especializa al alumno en el registro contable, análisis de estados financieros, auditoría, cálculo de costos y cumplimiento tributario, brindando una alta empleabilidad en el sector bancario, comercial y corporativo.",
+  "dur": "3 años",
+  "hor": [
+   [
+    "Presencial",
+    "Lunes a viernes · matutina, vespertina o nocturna"
+   ],
+   [
+    "A distancia (ISEMED)",
+    "Sábados 12:30 m. – 5:30 p. m. · Domingos 7:00 a. m. – 1:20 p. m."
+   ]
+  ],
+  "extra": ""
+ },
+ "sal": {
+  "titulo": "BTP en Salud y Nutrición Comunitaria",
+  "sub": "Duración: 3 años",
+  "grad": "linear-gradient(135deg,#3f9466,#74c492)",
+  "desc": "Prepara promotores de salud con enfoque preventivo y social. Los estudiantes adquieren conocimientos en primeros auxilios, atención primaria, seguridad alimentaria, evaluación nutricional y gestión de campañas comunitarias.",
+  "dur": "3 años",
+  "hor": [
+   [
+    "Presencial",
+    "Lunes a viernes · matutina, vespertina o nocturna"
+   ]
+  ],
+  "extra": ""
+ },
+ "coo": {
+  "titulo": "BTP en Cooperativismo",
+  "sub": "Duración: 3 años",
+  "grad": "linear-gradient(135deg,#4d9a63,#82c995)",
+  "desc": "Enfocado en la economía social y solidaria. Forma técnicos capaces de organizar, administrar y auditar cooperativas, cajas rurales y empresas asociativas que impulsan el desarrollo económico local.",
+  "dur": "3 años",
+  "hor": [
+   [
+    "A distancia (ISEMED)",
+    "Sábados 12:30 m. – 5:30 p. m. · Domingos 7:00 a. m. – 1:20 p. m."
+   ]
+  ],
+  "extra": "Exclusivo del sistema a distancia (ISEMED)."
+ },
+ "bchr": {
+  "titulo": "BCH Regular",
+  "sub": "Duración: 2 años",
+  "grad": "linear-gradient(135deg,#357d58,#6fb894)",
+  "desc": "Orientado a brindar una sólida formación científica, humanística y de pensamiento crítico para aquellos jóvenes cuyo objetivo principal es continuar de inmediato sus estudios universitarios en cualquier área del conocimiento.",
+  "dur": "2 años",
+  "hor": [
+   [
+    "Presencial",
+    "Lunes a viernes · matutina, vespertina o nocturna"
+   ],
+   [
+    "A distancia (ISEMED)",
+    "Sábados 12:30 m. – 5:30 p. m. · Domingos 7:00 a. m. – 1:20 p. m."
+   ]
+  ],
+  "extra": ""
+ },
+ "bcha": {
+  "titulo": "BCH Acelerado",
+  "sub": "Duración: 1 año",
+  "grad": "linear-gradient(135deg,#3f8f5a,#6fbf88)",
+  "desc": "Programa intensivo dirigido a personas mayores de edad o jóvenes con rezago educativo que desean culminar su educación media en un año calendario para ingresar a la universidad o mejorar su perfil laboral.",
+  "dur": "1 año",
+  "hor": [
+   [
+    "Jornada nocturna",
+    "Lunes a viernes"
+   ]
+  ],
+  "extra": "Exclusivo de la jornada nocturna. Cuenta con transporte gratuito patrocinado por el alcalde de Choluteca, Heber Aplicano."
+ }
 };
 const modal = document.getElementById('modalCarrera');
 const $ = id => document.getElementById(id);
@@ -1213,10 +1386,9 @@ const abrir = (clave, origen) => {
   $('mCab').style.background = c.grad;
   $('mIco').innerHTML = origen.querySelector('.carrera-cab svg').outerHTML;
   $('mTitulo').textContent = c.titulo; $('mSub').textContent = c.sub;
-  $('mPlan').innerHTML = c.plan.map(([a, lista]) => `<div class="anio"><strong>${esc(a)}</strong><ul>${lista.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
-  $('mPerfil').textContent = c.perfil;
-  $('mCamposTit').textContent = c.camposTit || 'Dónde puede trabajar';
-  $('mCampos').innerHTML = c.campos.map(x => `<span>${esc(x)}</span>`).join('');
+  $('mDesc').textContent = c.desc;
+  $('mDet').innerHTML = `<div><dt>Duración</dt><dd>${esc(c.dur)}</dd></div>` + c.hor.map(([m,h]) => `<div><dt>${esc(m)}</dt><dd>${esc(h)}</dd></div>`).join('');
+  $('mExtra').textContent = c.extra; $('mExtra').hidden = !c.extra;
   $('mWa').href = `https://wa.me/${WA_NUMERO}?text=${encodeURIComponent(`Hola, quiero información sobre ${c.titulo} en INTAE-SUR.`)}`;
   modal.classList.add('abierto'); modal.setAttribute('aria-hidden','false');
   document.body.classList.add('modal-on');
