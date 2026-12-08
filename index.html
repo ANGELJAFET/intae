@@ -641,6 +641,19 @@ body.modal-on{overflow:hidden}
 .evento p{color:var(--gris);font-size:.93rem}
 @media (max-width:900px){.eventos-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.eventos-grid{grid-template-columns:1fr}}
+
+/* GRADUACIÓN (videos) */
+.graduacion{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center;margin-top:46px;
+  background:linear-gradient(135deg,#ffffff,#e4f4e8);border-radius:28px;padding:clamp(24px,4vw,44px);box-shadow:var(--sombra)}
+.graduacion h3{color:var(--azul-osc);font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.1;margin:14px 0 12px}
+.graduacion p{color:var(--gris);font-size:1rem}
+.graduacion-lema{margin-top:16px;padding-left:14px;border-left:4px solid var(--verde);font-style:italic;color:var(--verde-osc)!important}
+.graduacion-videos{display:flex;gap:16px;align-items:flex-end}
+.graduacion-videos video{width:clamp(150px,17vw,220px);aspect-ratio:9/16;object-fit:cover;border-radius:22px;background:#0f2a1a;
+  border:5px solid #fff;box-shadow:0 18px 36px rgba(35,92,58,.28)}
+.graduacion-videos video:nth-child(2){transform:translateY(-26px)}
+@media (max-width:860px){.graduacion{grid-template-columns:1fr}.graduacion-videos{justify-content:center}.graduacion-videos video:nth-child(2){transform:none}}
+@media (max-width:420px){.graduacion-videos video{width:46%}}
 </style>
 </head>
 <body class="cargando">
@@ -1059,6 +1072,18 @@ body.modal-on{overflow:hidden}
     <h2 class="titulo">Lo que hemos vivido en 2026</h2>
   </div>
   <div class="contenedor">
+    <div class="graduacion revelar">
+      <div class="graduacion-texto">
+        <span class="evento-fecha">Promoción 2026</span>
+        <h3>Graduación 2026</h3>
+        <p>Celebramos a nuestra promoción 2026 en una ceremonia llena de orgullo, que reunió a graduandos, docentes y familias. Birretes al aire para una generación que hoy da su siguiente paso.</p>
+        <p class="graduacion-lema">«Los sacrificios de hoy son éxitos del mañana»</p>
+      </div>
+      <div class="graduacion-videos">
+        <video src="videos/graduacion-birretes.mp4" poster="videos/graduacion-birretes.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Graduandos lanzando sus birretes al aire"></video>
+        <video src="videos/graduacion-ceremonia.mp4" poster="videos/graduacion-ceremonia.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Recorrido por el salón durante la ceremonia de graduación"></video>
+      </div>
+    </div>
     <div class="eventos-grid">
       <article class="evento revelar">
         <div class="evento-img"><img src="fotos/festival-cancion-2026.jpg" alt="Afiche del II Festival Departamental de la Canción Popular El Gigante Verde 2026" style="object-position:50% 30%"></div>
@@ -1283,6 +1308,14 @@ form.addEventListener('submit', async e => {
 }
 
 document.getElementById('anio').textContent = new Date().getFullYear();
+
+/* Videos: solo se reproducen cuando están a la vista */
+{
+const vids = document.querySelectorAll('.graduacion-videos video');
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) vids.forEach(v => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
+else { const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(()=>{}) : e.target.pause()), {threshold:.25}); vids.forEach(v => io.observe(v)); }
+}
+
 
 /* ===================== DETALLE DE CARRERAS =====================
    Cambiar WA_NUMERO por el WhatsApp real del instituto (formato 504XXXXXXXX). */
