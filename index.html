@@ -735,6 +735,74 @@ body.modal-on{overflow:hidden}
 .oferta .carrera-mods{margin-bottom:4px}
 @media (max-width:980px){.grupos-fila{grid-template-columns:1fr}.g-btp .carreras{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.g-bch .carreras,.g-btp .carreras{grid-template-columns:1fr}}
+
+/* =========================================================
+   ASISTENTE (chatbot web)
+   ========================================================= */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.subir{bottom:104px}
+.chat-lanzar{position:fixed;right:22px;bottom:22px;z-index:999;width:66px;height:66px;border-radius:50%;border:3px solid #fff;cursor:pointer;padding:6px;
+  background:radial-gradient(circle at 35% 30%,#7fd69a,var(--verde) 60%,var(--verde-osc));box-shadow:0 12px 28px rgba(35,92,58,.42);transition:transform .25s}
+.chat-lanzar:hover{transform:scale(1.07) rotate(-4deg)}
+.chat-lanzar svg{width:100%;height:100%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.chat-punto{position:absolute;top:2px;right:2px;width:14px;height:14px;border-radius:50%;background:#ffd23f;border:2px solid #fff;animation:pulso 1.8s infinite}
+.chat.abierto .chat-punto{display:none}
+.chat-globo{position:fixed;right:98px;bottom:34px;z-index:999;max-width:250px;display:flex;gap:8px;align-items:flex-start;background:#fff;color:var(--texto);
+  font-size:.9rem;font-weight:500;padding:12px 12px 12px 16px;border-radius:16px 16px 4px 16px;box-shadow:0 12px 30px rgba(35,92,58,.22);animation:globoIn .4s cubic-bezier(.3,1.5,.5,1)}
+.chat-globo[hidden]{display:none}
+.chat-globo button{border:0;background:none;color:var(--gris);font-size:1.2rem;line-height:1;cursor:pointer;padding:0 2px}
+@keyframes globoIn{from{opacity:0;transform:translateY(10px) scale(.9)}}
+.chat-panel{position:fixed;right:22px;bottom:100px;z-index:1000;width:min(390px,calc(100vw - 32px));height:min(620px,calc(100vh - 130px));display:flex;flex-direction:column;
+  background:#f4fbf5;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(20,60,35,.30);transform-origin:bottom right;animation:panelIn .3s cubic-bezier(.2,.9,.3,1.1)}
+.chat-panel[hidden]{display:none}
+@keyframes panelIn{from{opacity:0;transform:translateY(16px) scale(.96)}}
+.chat-cab{display:flex;align-items:center;gap:12px;padding:14px 12px 14px 16px;color:#fff;background:linear-gradient(135deg,var(--verde-osc),var(--verde))}
+.chat-avatar{flex:none;width:44px;height:44px;border-radius:50%;background:#e8f7ec;padding:4px;border:2px solid rgba(255,255,255,.7)}
+.chat-avatar svg{width:100%;height:100%}
+.chat-titulo{flex:1;min-width:0;line-height:1.25}
+.chat-titulo strong{display:block;font-size:1rem}
+.chat-titulo small{font-size:.76rem;opacity:.9;display:inline-flex;align-items:center;gap:6px}
+.chat-titulo i{width:8px;height:8px;border-radius:50%;background:#8ef0a0;box-shadow:0 0 0 3px rgba(142,240,160,.3)}
+.chat-icono{flex:none;width:40px;height:40px;border-radius:12px;border:0;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;display:grid;place-items:center}
+.chat-icono:hover{background:rgba(255,255,255,.26)}
+.chat-icono svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.chat-msgs{flex:1;overflow-y:auto;padding:18px 14px 8px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth;
+  background:radial-gradient(rgba(63,158,90,.08) 1.4px,transparent 1.6px) 0 0/20px 20px,#f4fbf5}
+.cm{max-width:88%;padding:10px 14px;border-radius:18px;font-size:.92rem;line-height:1.5;overflow-wrap:anywhere;animation:msgIn .25s ease-out}
+@keyframes msgIn{from{opacity:0;transform:translateY(6px)}}
+.cm-bot{align-self:flex-start;background:#fff;color:var(--texto);border-bottom-left-radius:6px;box-shadow:0 2px 8px rgba(35,92,58,.08)}
+.cm-yo{align-self:flex-end;background:var(--verde);color:#fff;border-bottom-right-radius:6px}
+.cm a{color:var(--verde-osc);font-weight:600}
+.cm-opciones{align-self:stretch;display:flex;flex-direction:column;gap:6px;margin:-2px 0 4px}
+.cm-seccion{font-size:.72rem;font-weight:700;color:var(--verde-osc);text-transform:uppercase;letter-spacing:.06em;margin:8px 4px 0}
+.cm-op{text-align:left;border:1.5px solid #cfe9d6;background:#fff;border-radius:14px;padding:10px 14px;cursor:pointer;font:inherit;color:var(--texto);transition:border-color .2s,background .2s;min-height:44px}
+.cm-op:hover,.cm-op:focus-visible{border-color:var(--verde);background:#ecf8ef}
+.cm-op strong{display:block;font-size:.92rem;color:var(--verde-osc)}
+.cm-op small{display:block;font-size:.8rem;color:var(--gris)}
+.cm-chips{align-self:flex-start;display:flex;flex-wrap:wrap;gap:6px;margin-top:-2px}
+.cm-chip{border:1.5px solid var(--verde);background:#fff;color:var(--verde-osc);border-radius:999px;padding:8px 14px;font:600 .84rem "Poppins",sans-serif;cursor:pointer;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.cm-chip:hover{background:var(--verde);color:#fff}
+.cm-chip.lleno{background:var(--verde);color:#fff}
+.cm-chip.lleno:hover{background:var(--verde-osc)}
+.cm-escribiendo{align-self:flex-start;background:#fff;border-radius:18px;padding:12px 16px;display:flex;gap:4px;box-shadow:0 2px 8px rgba(35,92,58,.08)}
+.cm-escribiendo span{width:7px;height:7px;border-radius:50%;background:var(--verde);opacity:.5;animation:punto 1s infinite}
+.cm-escribiendo span:nth-child(2){animation-delay:.15s}.cm-escribiendo span:nth-child(3){animation-delay:.3s}
+@keyframes punto{50%{opacity:1;transform:translateY(-3px)}}
+.cm-usado{opacity:.55}
+.chat-form{display:flex;gap:8px;padding:10px 12px;background:#fff;border-top:1px solid #e1f0e5}
+.chat-form input{flex:1;min-width:0;border:1.5px solid #d6ebdc;border-radius:999px;padding:11px 16px;font:16px "Poppins",sans-serif;background:#f8fcf9;color:var(--texto)}
+.chat-form input:focus{outline:none;border-color:var(--verde);background:#fff}
+.chat-form button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--verde);color:#fff;cursor:pointer;display:grid;place-items:center}
+.chat-form button:hover{background:var(--verde-osc)}
+.chat-form button svg{width:20px;height:20px;fill:currentColor}
+.chat-aviso{background:#fff;text-align:center;font-size:.7rem;color:var(--gris);padding:0 12px 10px}
+@media (max-width:560px){
+  .chat-panel{inset:0;width:100%;height:100%;height:100dvh;border-radius:0}
+  .chat.abierto .chat-lanzar,.chat.abierto .chat-globo{display:none}
+  .chat-globo{right:94px;bottom:30px;max-width:200px;font-size:.84rem}
+  body.chat-on{overflow:hidden}
+}
+@media (prefers-reduced-motion:reduce){.chat-panel,.cm,.chat-globo{animation:none}.chat-punto{animation:none}}
 </style>
 </head>
 <body class="cargando">
@@ -1146,7 +1214,7 @@ body.modal-on{overflow:hidden}
         <div>
           <h3>Únete a la manada verde</h3>
           <p>Los cupos son limitados. Escríbenos por WhatsApp y te atendemos de inmediato.</p>
-          <a href="https://wa.me/15556316359?text=Hola" target="_blank" rel="noopener" class="btn btn-pri">Reservar cupo</a>
+          <a href="https://wa.me/50400000000?text=Hola" target="_blank" rel="noopener" class="btn btn-pri">Reservar cupo</a>
         </div>
         <svg class="cta-dino" viewBox="0 0 220 230" aria-hidden="true"><use href="#dino"/></svg>
       </div>
@@ -1284,7 +1352,7 @@ body.modal-on{overflow:hidden}
       <div class="contacto-acciones revelar">
         <h3>¿Cómo prefieres comunicarte?</h3>
         <p>Escoge la opción que te quede más cómoda. Te atendemos en horario de clases.</p>
-        <a class="accion accion-wa" href="https://wa.me/15556316359?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20INTAE-SUR." target="_blank" rel="noopener">
+        <a class="accion accion-wa" href="https://wa.me/50400000000?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20INTAE-SUR." target="_blank" rel="noopener">
           <span class="accion-ico"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg></span>
           <span><strong>Escribir por WhatsApp</strong><small>Respuesta rápida desde tu celular</small></span>
         </a>
@@ -1325,11 +1393,36 @@ body.modal-on{overflow:hidden}
 </footer>
 
 <!-- WhatsApp flotante (cambiar número) y botón subir -->
-<a class="wa" href="https://wa.me/15556316359?text=Hola" target="_blank" rel="noopener" aria-label="WhatsApp">
-  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
-</a>
+<!-- ASISTENTE (chatbot web). Contenido en bot/contenido.js, lógica en bot/motor.js -->
+<div class="chat" id="chat">
+  <div class="chat-globo" id="chatGlobo" hidden>
+    <span>¿Tienes dudas sobre carreras o matrícula? ¡Pregúntame! 🦖</span>
+    <button type="button" id="chatGloboCerrar" aria-label="Cerrar mensaje">×</button>
+  </div>
+  <button class="chat-lanzar" id="chatAbrir" type="button" aria-label="Abrir el asistente de INTAE-SUR" aria-expanded="false" aria-controls="chatPanel">
+    <svg viewBox="60 8 160 140" aria-hidden="true"><use href="#dino"/></svg>
+    <span class="chat-punto" aria-hidden="true"></span>
+  </button>
+  <div class="chat-panel" id="chatPanel" role="dialog" aria-label="Asistente de INTAE-SUR" hidden>
+    <div class="chat-cab">
+      <span class="chat-avatar"><svg viewBox="60 8 160 140" aria-hidden="true"><use href="#dino"/></svg></span>
+      <div class="chat-titulo"><strong>Asistente INTAE-SUR</strong><small><i></i>En línea · responde al instante</small></div>
+      <button type="button" id="chatReiniciar" class="chat-icono" aria-label="Volver al inicio" title="Volver al inicio"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+      <button type="button" id="chatCerrar" class="chat-icono" aria-label="Cerrar el asistente"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="chat-msgs" id="chatMsgs" aria-live="polite"></div>
+    <form class="chat-form" id="chatForm" autocomplete="off">
+      <label for="chatTexto" class="sr">Escribe tu pregunta</label>
+      <input id="chatTexto" type="text" maxlength="300" placeholder="Escribe tu pregunta…" enterkeyhint="send">
+      <button type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-7-7-1z"/></svg></button>
+    </form>
+    <p class="chat-aviso">Asistente automático · no compartas datos personales</p>
+  </div>
+</div>
 <button class="subir" id="subir" aria-label="Volver arriba"><svg class="ico" viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M18 15l-6-6-6 6"/></svg></button>
 
+<script src="bot/contenido.js"></script>
+<script src="bot/motor.js"></script>
 <script>
 /* ===================== SPLASH ===================== */
 (() => {
@@ -1410,6 +1503,100 @@ lb.onclick = () => lb.classList.remove('abierto');
 
 document.getElementById('anio').textContent = new Date().getFullYear();
 
+/* ===================== ASISTENTE (chatbot web) ===================== */
+{
+const motor = window.INTAE_MOTOR;
+const $c = (id) => document.getElementById(id);
+const chat = $c('chat'), panel = $c('chatPanel'), abrirBtn = $c('chatAbrir'), msgs = $c('chatMsgs');
+const form = $c('chatForm'), entrada = $c('chatTexto'), globo = $c('chatGlobo');
+let iniciado = false, ocupado = false;
+
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const formato = (t) => esc(t)
+  .replace(/\*([^*\n]+)\*/g, '<strong>$1</strong>')
+  .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')
+  .replace(/\n/g, '<br>');
+const bajar = () => { msgs.scrollTop = msgs.scrollHeight; };
+const marcarUsados = () => msgs.querySelectorAll('.cm-opciones:not(.cm-usado),.cm-chips[data-resp]:not(.cm-usado)').forEach((e) => e.classList.add('cm-usado'));
+
+function burbuja(clase, html) {
+  const d = document.createElement('div'); d.className = 'cm ' + clase; d.innerHTML = html; msgs.appendChild(d); return d;
+}
+function pintar(m) {
+  burbuja('cm-bot', formato(m.texto));
+  if (m.lista) {
+    const cont = document.createElement('div'); cont.className = 'cm-opciones';
+    m.lista.secciones.forEach((s) => {
+      if (m.lista.secciones.length > 1) { const t = document.createElement('div'); t.className = 'cm-seccion'; t.textContent = s.titulo; cont.appendChild(t); }
+      s.filas.forEach((f) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'cm-op';
+        b.innerHTML = `<strong>${esc(f.titulo)}</strong>${f.desc ? `<small>${esc(f.desc)}</small>` : ''}`;
+        b.addEventListener('click', () => elegir(f.id, f.titulo));
+        cont.appendChild(b);
+      });
+    });
+    msgs.appendChild(cont);
+  }
+  if (m.botones || m.enlaces) {
+    const cont = document.createElement('div'); cont.className = 'cm-chips';
+    (m.enlaces || []).forEach((e) => {
+      const a = document.createElement('a'); a.className = 'cm-chip lleno'; a.href = e.url; a.textContent = e.texto;
+      if (/^https?:/.test(e.url)) { a.target = '_blank'; a.rel = 'noopener'; }
+      cont.appendChild(a);
+    });
+    (m.botones || []).forEach(([id, titulo]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'cm-chip'; b.textContent = titulo;
+      b.addEventListener('click', () => elegir(id, titulo));
+      cont.appendChild(b);
+    });
+    if (m.botones) cont.dataset.resp = '1';
+    msgs.appendChild(cont);
+  }
+  bajar();
+}
+async function responderCon(entradaMotor) {
+  ocupado = true;
+  const respuestas = motor.responder(entradaMotor);
+  for (const r of respuestas) {
+    const tip = document.createElement('div'); tip.className = 'cm-escribiendo'; tip.setAttribute('aria-label', 'Escribiendo');
+    tip.innerHTML = '<span></span><span></span><span></span>'; msgs.appendChild(tip); bajar();
+    await new Promise((ok) => setTimeout(ok, Math.min(1100, 350 + r.texto.length * 2)));
+    tip.remove(); pintar(r);
+  }
+  ocupado = false;
+}
+function elegir(id, titulo) {
+  if (ocupado) return;
+  marcarUsados(); burbuja('cm-yo', esc(titulo)); bajar();
+  responderCon({ tipo: 'opcion', id });
+}
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const t = entrada.value.trim(); if (!t || ocupado) return;
+  entrada.value = ''; marcarUsados(); burbuja('cm-yo', esc(t)); bajar();
+  responderCon({ tipo: 'texto', texto: t });
+});
+function abrir() {
+  panel.hidden = false; chat.classList.add('abierto'); abrirBtn.setAttribute('aria-expanded', 'true'); globo.hidden = true;
+  document.body.classList.add('chat-on');
+  try { sessionStorage.setItem('intaeChatVisto', '1'); } catch (e) {}
+  if (!iniciado) { iniciado = true; responderCon({ tipo: 'opcion', id: 'menu' }); }
+  setTimeout(() => entrada.focus(), 80);
+}
+function cerrar() {
+  panel.hidden = true; chat.classList.remove('abierto'); abrirBtn.setAttribute('aria-expanded', 'false');
+  document.body.classList.remove('chat-on'); abrirBtn.focus();
+}
+abrirBtn.addEventListener('click', () => (panel.hidden ? abrir() : cerrar()));
+$c('chatCerrar').addEventListener('click', cerrar);
+$c('chatReiniciar').addEventListener('click', () => { if (ocupado) return; msgs.innerHTML = ''; responderCon({ tipo: 'opcion', id: 'menu' }); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) cerrar(); });
+$c('chatGloboCerrar').addEventListener('click', () => { globo.hidden = true; try { sessionStorage.setItem('intaeChatVisto', '1'); } catch (e) {} });
+let visto = false; try { visto = sessionStorage.getItem('intaeChatVisto') === '1'; } catch (e) {}
+if (!visto) setTimeout(() => { if (panel.hidden) globo.hidden = false; }, 7000);
+}
+
+
 /* Filtros de la galería */
 {
 const botones = document.querySelectorAll('.gal-filtros button'), fotos = document.querySelectorAll('.gal-grid .gal-item');
@@ -1443,7 +1630,7 @@ else { const io = new IntersectionObserver(es => es.forEach(e => e.isIntersectin
 /* ===================== DETALLE DE CARRERAS =====================
    Cambiar WA_NUMERO por el WhatsApp real del instituto (formato 504XXXXXXXX). */
 {
-const WA_NUMERO = '15556316359';
+const WA_NUMERO = '50400000000';
 const CARRERAS = {
  "bas": {
   "titulo": "Educación Básica",

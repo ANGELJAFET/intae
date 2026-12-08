@@ -1,9 +1,12 @@
-// Contenido del bot de WhatsApp de INTAE-SUR.
+// Contenido del asistente (chat) de la página de INTAE-SUR.
 // Todo el texto que responde el bot está aquí: para actualizar información
 // (fechas, teléfonos, carreras) solo se edita este archivo.
 // Límites de WhatsApp: título de fila 24 caracteres, descripción 72,
 // botón de lista 20, botones de respuesta 20 (máximo 3).
-
+(function (raiz, fabrica) {
+  if (typeof module === 'object' && module.exports) module.exports = fabrica();
+  else raiz.INTAE_CONTENIDO = fabrica();
+})(typeof self !== 'undefined' ? self : this, function () {
 const INSTITUTO = 'INTAE-SUR';
 
 const CONTACTO = {
@@ -11,6 +14,9 @@ const CONTACTO = {
   telefonos: '2780-0144 · 2780-3316 · 2782-6499',
   correo: 'intaecholuteca@gmail.com',
   mapa: 'https://www.google.com/maps?q=Plaza+La+Solidaridad,+Barrio+Guadalupe,+Choluteca,+Honduras',
+  // WhatsApp atendido por una persona (botón "Escribir por WhatsApp" del chat).
+  // Formato 504XXXXXXXX. Vacío = no se muestra el botón.
+  whatsapp: '',
   web: '', // pegar aquí el enlace de la página en Vercel, p. ej. 'https://intae-sur.vercel.app'
 };
 
@@ -122,4 +128,6 @@ const PALABRAS = [
   { claves: ['carrera', 'bachillerato', 'btp', 'estudiar', 'programas', 'ofrecen'], accion: 'm_carreras' },
 ];
 
-module.exports = { INSTITUTO, CONTACTO, CARRERAS, MENU, RESPUESTAS, ETIQUETA_MODALIDAD, PALABRAS };
+
+return { INSTITUTO, CONTACTO, HORARIOS, CARRERAS, MENU, RESPUESTAS, ETIQUETA_MODALIDAD, PALABRAS };
+});
