@@ -855,11 +855,22 @@ body.modal-on{overflow:hidden}
 .plan-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .plan-tabs button{border:1.5px solid #cfe7d3;background:#fff;color:var(--verde-osc);font:600 .85rem Poppins,sans-serif;padding:7px 14px;border-radius:999px;cursor:pointer}
 .plan-tabs button.on{background:var(--verde);border-color:var(--verde);color:#fff}
-.plan-lista{list-style:none;border:1px solid #e4f1e7;border-radius:14px;overflow:hidden}
-.plan-lista li{display:flex;justify-content:space-between;gap:12px;padding:9px 14px;font-size:.9rem;color:var(--texto)}
-.plan-lista li:nth-child(odd){background:var(--suave)}
-.plan-lista li span{flex:none;color:var(--verde-osc);font-weight:600;font-size:.82rem}
-.plan-lista li.tot{background:var(--menta);font-weight:700;color:var(--verde-osc)}
+.plan-res{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px;font-size:.84rem;color:var(--gris)}
+.plan-res b{color:var(--verde-osc);font-size:1.05rem}
+.plan-res .ley{display:inline-flex;align-items:center;gap:6px;margin-left:auto}
+.plan-res .ley i{width:10px;height:10px;border-radius:3px;background:#cfe7d3}.plan-res .ley i.t{background:var(--mt,var(--verde))}
+.plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.asig{position:relative;background:#fff;border:1px solid #e4f1e7;border-radius:14px;padding:12px 14px 12px 18px;display:flex;flex-direction:column;gap:8px;overflow:hidden;animation:asigIn .35s both}
+.asig::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:#cfe7d3}
+.asig.tec{background:color-mix(in srgb,var(--mt,var(--verde)) 7%,#fff)}.asig.tec::before{background:var(--mt,var(--verde))}
+.asig-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.asig-top strong{font-size:.9rem;font-weight:600;color:var(--texto);line-height:1.3}
+.asig-top span{flex:none;font-size:.75rem;font-weight:700;color:var(--verde-osc);background:var(--menta);padding:3px 9px;border-radius:999px}
+.asig-barra{height:5px;border-radius:5px;background:#edf5ee;overflow:hidden}
+.asig-barra i{display:block;height:100%;border-radius:5px;background:var(--mt,var(--verde));opacity:.75}
+.asig:not(.tec) .asig-barra i{background:#9fd3a8}
+@keyframes asigIn{from{opacity:0;transform:translateY(8px)}}
+@media (max-width:560px){.plan-grid{grid-template-columns:1fr}.plan-res .ley{margin-left:0}}
 .plan-nota{font-size:.82rem;color:var(--gris);margin-top:8px}
 </style>
 </head>
@@ -1226,7 +1237,7 @@ body.modal-on{overflow:hidden}
     <div class="modal-cuerpo">
       <div><h4>Descripción</h4><p id="mDesc"></p></div>
       <div><h4>Detalles</h4><dl class="detalles" id="mDet"></dl></div>
-      <div id="mPlanBox"><h4>Plan de estudios</h4><div class="plan-tabs" id="mPlanTabs" role="tablist"></div><ul class="plan-lista" id="mPlan"></ul><p class="plan-nota" id="mPlanNota" hidden>El plan de 12.º grado se publicará próximamente.</p></div>
+      <div id="mPlanBox"><h4>Plan de estudios</h4><div class="plan-tabs" id="mPlanTabs" role="tablist"></div><div id="mPlan"></div><p class="plan-nota" id="mPlanNota" hidden>El plan de 12.º grado se publicará próximamente.</p></div>
       <p class="nota-extra" id="mExtra"></p>
     </div>
     <div class="modal-pie">
@@ -1840,6 +1851,7 @@ const CARRERAS = {
   "extra": "Exclusivo de la jornada nocturna. Cuenta con transporte gratuito patrocinado por el alcalde de Choluteca, Heber Aplicano."
  }
 };
+const GENERAL = /^(Matemáticas|Español|Física|Química|Biología|Historia|Sociología|Inglés$|Informática$|Fundamentos de Psicología|Educación Física|Filosofía|Educación y Apreciación|Antropología|Introducción a la Economía)/;
 const PLANES = {"bchr":[{"g":"10.º grado · año base","m":[["Matemáticas",5],["Español",5],["Física",4],["Química",4],["Biología",3],["Historia de Honduras",3],["Sociología",3],["Inglés",3],["Informática",2],["Fundamentos de Psicología",2],["Educación Física y Deportes",2]],"t":36},{"g":"11.º grado · año orientador","m":[["Matemáticas",4],["Español",4],["Física",4],["Química",3],["Biología",4],["Inglés",3],["Introducción a la Economía",2],["Antropología",3],["Historia Universal",3],["Filosofía",3],["Educación y Apreciación Artística",3]],"t":36}],"bcha":[{"g":"10.º · primer semestre","m":[["Matemáticas",4],["Español",4],["Física",4],["Química",4],["Biología",4],["Historia de Honduras",2],["Sociología",2],["Inglés",2],["Informática",2],["Fundamentos de Psicología",2],["Educación Física y Deportes",2]],"t":32},{"g":"11.º · segundo semestre","m":[["Matemáticas",4],["Español",4],["Física",4],["Química",4],["Biología",4],["Inglés",2],["Introducción a la Economía",2],["Antropología",2],["Historia Universal",2],["Filosofía",2],["Educación y Apreciación Artística",2]],"t":32}],"sal":[{"g":"10.º grado · año base","m":[["Matemáticas",5],["Español",5],["Física",4],["Química",4],["Biología",3],["Historia de Honduras",3],["Sociología",3],["Inglés",3],["Informática",2],["Fundamentos de Psicología",2],["Educación Física y Deportes",2]],"t":36},{"g":"11.º grado · año orientador","m":[["Matemática Financiera",3],["Español",3],["Educación y Apreciación Artística",2],["Física",3],["Filosofía",2],["Inglés Técnico",3],["Legislación Orientada a la Salud y Nutrición",2],["Desarrollo Social",3],["Informática Aplicada a la Salud y Nutrición",2],["Nutrición Aplicada",5],["Salud Comunitaria",6]],"t":34},{"g":"12.º grado","m":[["Educación No Formal",11],["Investigación en Salud Alimentaria y Nutricional",11],["Formulación y Monitoreo de Proyectos de Salud y Nutrición",14]],"t":36}],"adm":[{"g":"10.º grado · año base","m":[["Matemáticas",5],["Español",5],["Física",4],["Química",4],["Biología",3],["Historia de Honduras",3],["Sociología",3],["Inglés",3],["Informática",2],["Fundamentos de Psicología",2],["Educación Física y Deportes",2]],"t":36},{"g":"11.º grado · año orientador","m":[["Matemática Financiera",3],["Español",3],["Educación y Apreciación Artística",2],["Filosofía",3],["Inglés Técnico",2],["Legislación Mercantil",3],["Cultura Empresarial",2],["Estadística para Administradores",3],["Contabilidad Básica",5],["Administración Organizacional",3],["Investigación y Formulación de Proyectos de Investigación",4],["Informática Empresarial",3]],"t":36},{"g":"12.º grado","m":[["Talento Humano",4],["Mercadotecnia Empresarial",4],["Gerencia de Producción y Operaciones",3],["Auditoría",6],["Administración Financiera Empresarial",4],["Informática Contable",4],["Contabilidad de Costos",4],["Contabilidad de Sociedades",4],["Planificación Estratégica y Ventas",3]],"t":36}],"con":[{"g":"10.º grado · año base","m":[["Matemáticas",5],["Español",5],["Física",4],["Química",4],["Biología",3],["Historia de Honduras",3],["Sociología",3],["Inglés",3],["Informática",2],["Fundamentos de Psicología",2],["Educación Física y Deportes",2]],"t":36},{"g":"11.º grado · año orientador","m":[["Matemática Financiera",5],["Español",3],["Educación y Apreciación Artística",2],["Filosofía",3],["Inglés Técnico",2],["Legislación Mercantil",3],["Gestión Empresarial",3],["Economía",2],["Contabilidad I",10],["Administración General",3]],"t":36},{"g":"12.º grado","m":[["Administración Financiera",6],["Contabilidad de Costos",5],["Contabilidad Bancaria",5],["Operaciones Tributarias",3],["Auditoría",3],["Informática Contable",4],["Contabilidad II",5],["Trámite y Prácticas de Aduanas",3],["Servicio al Cliente",2]],"t":36}],"inf":[{"g":"10.º grado · año base","m":[["Matemáticas",5],["Español",5],["Física",4],["Química",4],["Biología",3],["Historia de Honduras",3],["Sociología",3],["Inglés",3],["Informática",2],["Fundamentos de Psicología",2],["Educación Física y Deportes",2]],"t":36},{"g":"11.º grado · año orientador","m":[["Matemáticas",3],["Español",3],["Educación y Apreciación Artística",2],["Filosofía",3],["Física",3],["Inglés Técnico",2],["Programación I",7],["Ofimática",6],["Análisis y Diseño de Sistemas",3],["Informática Aplicada",2],["Legislación Aplicada a la Informática",2]],"t":36}],"dis":[{"g":"10.º grado · año base","m":[["Matemáticas",5],["Español",5],["Física",4],["Química",4],["Biología",3],["Historia de Honduras",3],["Sociología",3],["Inglés",3],["Informática",2],["Fundamentos de Psicología",2],["Educación Física y Deportes",2],["Introducción a la Educación Industrial",4]],"t":40},{"g":"11.º grado · año orientador","m":[["Matemáticas",3],["Español",3],["Educación y Apreciación Artística",2],["Filosofía",3],["Física",2],["Inglés Técnico",2],["Legislación Industrial",2],["Técnicas de Comunicación y Metodología del Diseño",4],["Publicidad",3],["Teoría del Color y Dibujo Artístico",3],["Diagramación",4],["Taller de Diseño Gráfico I",5],["Diseño Web I",4]],"t":40},{"g":"12.º grado","m":[["Gestión Empresarial",3],["Taller de Diseño Gráfico II (2D)",6],["Diseño Web II",3],["Fotografía y Video",6],["Marketing Digital y Community Management",4],["Tecnología del Diseño Tridimensional",5],["Formulación y Evaluación de Proyectos",4],["Ofimática",3],["Redacción General",3],["Inglés Técnico",3]],"t":40}],"coo":[{"g":"10.º grado · año base","m":[["Matemáticas",5],["Español",5],["Física",4],["Química",4],["Biología",3],["Historia de Honduras",3],["Sociología",3],["Inglés",3],["Informática",2],["Fundamentos de Psicología",2],["Educación Física y Deportes",2]],"t":36},{"g":"11.º grado · año orientador","m":[["Matemática Financiera",3],["Español",3],["Educación y Apreciación Artística",2],["Filosofía",3],["Inglés Técnico",2],["Legislación Orientada al Cooperativismo",3],["Gestión Empresarial",3],["Fundamentos y Organización del Cooperativismo",4],["Contabilidad",8],["Administración General",3],["Educación Ambiental",2]],"t":36},{"g":"12.º grado","m":[["Administración Financiera Empresarial",4],["Laboratorio Financiero Cooperativista",5],["Constitución y Dirección de Cooperativas",3],["Gestión y Responsabilidad Social Cooperativa",2],["Gestión del Talento Humano y Formación de Líderes",2],["Investigación Social Orientada al Cooperativismo",3],["Contabilidad Aplicada al Cooperativismo",7],["Economía Solidaria",3],["Auditoría",3],["Laboratorio de Ofimática",4]],"t":36}]};
 const modal = document.getElementById('modalCarrera');
 const $ = id => document.getElementById(id);
@@ -1854,11 +1866,12 @@ const abrir = (clave, origen) => {
   $('mTitulo').textContent = c.titulo; $('mSub').textContent = c.sub;
   $('mDesc').textContent = c.desc;
   $('mDet').innerHTML = `<div><dt>Duración</dt><dd>${esc(c.dur)}</dd></div>` + c.hor.map(([m,h]) => `<div><dt>${esc(m)}</dt><dd>${esc(h)}</dd></div>`).join('');
-  $('mPlanBox').hidden = !PLANES[clave];
+  $('mPlanBox').hidden = !PLANES[clave]; $('mPlanBox').style.setProperty('--mt', tono || '#2a9a2e');
   if (PLANES[clave]) { const pl = PLANES[clave];
     const ver = i => { const g = pl[i];
       $('mPlanTabs').querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===i));
-      $('mPlan').innerHTML = g.m.map(([m,h])=>`<li>${esc(m)}<span>${h} h</span></li>`).join('') + `<li class="tot">Total semanal<span>${g.t} h</span></li>`; };
+      const mx = Math.max(...g.m.map(x=>x[1])), nt = g.m.filter(([m])=>!GENERAL.test(m)).length;
+      $('mPlan').innerHTML = `<div class="plan-res"><span><b>${g.m.length}</b> asignaturas</span><span>·</span><span><b>${g.t}</b> horas semanales</span>${nt?'<span class="ley"><i></i>General <i class="t"></i>Técnica</span>':''}</div><div class="plan-grid">` + g.m.map(([m,h],k)=>`<div class="asig${GENERAL.test(m)?'':' tec'}" style="animation-delay:${k*25}ms"><div class="asig-top"><strong>${esc(m)}</strong><span>${h} h</span></div><div class="asig-barra"><i style="width:${Math.round(h/mx*100)}%"></i></div></div>`).join('') + '</div>'; };
     $('mPlanTabs').innerHTML = pl.map((g,i)=>`<button type="button">${esc(g.g)}</button>`).join('');
     $('mPlanTabs').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>ver(i)); ver(0);
     $('mPlanNota').hidden = clave !== 'inf'; }
