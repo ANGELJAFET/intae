@@ -10,7 +10,7 @@
   if (typeof module === 'object' && module.exports) module.exports = fabrica(require('./contenido.js'));
   else raiz.INTAE_MOTOR = fabrica(raiz.INTAE_CONTENIDO);
 })(typeof self !== 'undefined' ? self : this, function (C) {
-  const { CARRERAS, CONTACTO, MENU, RESPUESTAS, ETIQUETA_MODALIDAD, PALABRAS } = C;
+  const { PLANES = {}, CARRERAS, CONTACTO, MENU, RESPUESTAS, ETIQUETA_MODALIDAD, PALABRAS } = C;
 
   const normalizar = (t) =>
     String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9ñ\s]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -35,8 +35,24 @@
   function detalleCarrera(c) {
     const lineas = [`*${c.titulo}* 🎓`, '', c.desc, '', `⏳ Duración: ${c.duracion}`, ...c.modalidades.map((m) => ETIQUETA_MODALIDAD[m])];
     if (c.nota) lineas.push('', `ℹ️ ${c.nota}`);
+    if (PLANES[c.id]) return [{ texto: lineas.join('\n'), botones: [['p_' + c.id, '📚 Ver clases'], ['m_carreras', 'Ver carreras'], ['m_humano', 'Hablar con alguien']] }];
     return [{ texto: lineas.join('\n') }, volver('¿Qué más te gustaría saber?')];
   }
+
+  function planCarrera(c) {
+    const grados = PLANES[c.id];
+    if (!grados) return [{ texto: `Por ahora no tenemos publicado el plan de estudios de *${c.titulo}*. Secretaría puede darte el detalle.` }, volver('¿Te ayudo con algo más?')];
+    const msgs = [{ texto: `*Clases de ${c.titulo}* 📚` }];
+    grados.forEach((g) => msgs.push({ texto: [`*${g.g}* · ${g.t} h semanales`, ...g.m.map(([a, h]) => `• ${a} — ${h} h`)].join('\n') }));
+    if (c.id === 'c_inf') msgs.push({ texto: 'ℹ️ El plan de 12.º grado se publicará próximamente.' });
+    msgs.push({ texto: '¿Qué más te gustaría saber?', botones: [[c.id, 'Volver a la carrera'], ['p_menu', 'Clases de otra carrera'], ['menu', 'Menú principal']] });
+    return msgs;
+  }
+
+  const menuPlanes = () => [{
+    texto: '¿De qué carrera quieres ver las clases? 📚',
+    lista: { boton: 'Elegir carrera', secciones: [{ titulo: 'Planes de estudio', filas: CARRERAS.filter((c) => PLANES[c.id]).map((c) => ({ id: 'p_' + c.id, titulo: c.titulo, desc: c.corto })) }] },
+  }];
 
   function accionDeTexto(texto) {
     const t = normalizar(texto);
@@ -46,6 +62,9 @@
     const tema = PALABRAS.find((p) => p.accion !== 'menu' && p.claves.some((k) => frase.includes(` ${k}`)));
     // 2.º saludos y "menú" (palabra completa, para que "info" no coincida con "informática")
     const saludo = PALABRAS.find((p) => p.accion === 'menu' && p.claves.some((k) => frase.includes(` ${k} `)));
+    const pidePlan = !/horario/.test(t) && /\b(clases?|materias?|asignaturas?|plan|planes|pensum|curriculo|malla|cursos?)\b/.test(t);
+    const carrera = PALABRAS.find((p) => /^c_/.test(p.accion) && p.claves.some((k) => frase.includes(` ${k}`)));
+    if (pidePlan) return carrera ? 'p_' + carrera.accion : 'p_menu';
     return (tema && tema.accion) || (saludo && saludo.accion) || null;
   }
 
@@ -56,6 +75,8 @@
 
     if (!accion || accion === 'menu') return menuPrincipal();
     if (accion === 'm_carreras') return menuCarreras();
+    if (accion === 'p_menu') return menuPlanes();
+    if (/^p_c_/.test(accion)) { const c = CARRERAS.find((x) => 'p_' + x.id === accion); if (c) return planCarrera(c); }
     const carrera = CARRERAS.find((c) => c.id === accion);
     if (carrera) return detalleCarrera(carrera);
     if (accion === 'm_gracias') return [{ texto: RESPUESTAS.m_gracias }];
